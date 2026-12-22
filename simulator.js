@@ -10,8 +10,8 @@
       desc: "内地中银联动，跨境汇款路径顺。", card: "中银系列信用卡", cardGuide: "card-cnid-list" },
     { id: "za", color: "#6c3ce9", name: "ZA Bank 众安", tag: "虚拟银行 · 线上开户", guide: "account-za",
       desc: "手机完成开户，适合先拿一个港户练手。", card: "ZA Card", cardGuide: "card-cnid-list" },
-    { id: "welab", color: "#ff7a00", name: "汇立银行 WeLab", tag: "虚拟银行 · 线上开户", guide: "account-welab",
-      desc: "线上开户，日常消费返现是卖点。", card: "汇立扣账卡", cardGuide: "card-basic" },
+    { id: "welab", color: "#ff7a00", name: "汇立银行 WeLab", tag: "虚拟银行 · 访港须推荐码", guide: "account-welab",
+      desc: "访港线上开户须持有效推荐码，现行海外回赠 1%。", card: "汇立扣账卡", cardGuide: "card-basic" },
     { id: "ccb", color: "#005baa", name: "建行亚洲", tag: "内地建行联动", guide: "account-ccb",
       desc: "已有内地建行关系时路径更顺，CNID 办卡有实测记录。", card: "建亚信用卡", cardGuide: "card-ccb-nocnid" }
   ];

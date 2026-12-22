@@ -13,13 +13,13 @@ var BANKS=[
  {id:'hangseng',name:'恒生银行',mark:'恒生',color:'#008a4b',guide:'account-hangsen',note:'App 线上开户 · 汇丰系'},
  {id:'boc',name:'中银香港',mark:'中银',color:'#a6192e',guide:'account-boc',note:'跨境人民币 · 内地中银联动'},
  {id:'za',name:'ZA Bank 众安',mark:'ZA',color:'#6c3ce9',guide:'account-za',note:'虚拟银行 · 线上开户'},
- {id:'sc',name:'渣打香港',mark:'渣打',color:'#0072aa',guide:'account-sc',note:'线上开户已开放'},
+ {id:'sc',name:'渣打香港',mark:'渣打',color:'#0072aa',guide:'account-sc',note:'无 HKID 走分行'},
  {id:'citic',name:'信银国际',mark:'信银',color:'#c8102e',guide:'account-citic',note:'GBA 卡 · 内地身份友好'},
  {id:'ccb',name:'建行亚洲',mark:'建亚',color:'#005baa',guide:'account-ccb',note:'内地建行联动 · CNID 办卡实测'},
- {id:'welab',name:'汇立银行',mark:'WeLab',color:'#ff7a00',guide:'account-welab',note:'虚拟银行 · 消费返现'},
+ {id:'welab',name:'汇立银行',mark:'WeLab',color:'#ff7a00',guide:'account-welab',note:'访港须推荐码 · 回赠 1%'},
  {id:'pao',name:'平安数字银行',mark:'PAO',color:'#f26522',guide:'account-paobank',note:'虚拟银行 · 线上开户'},
- {id:'ant',name:'蚂蚁银行',mark:'Ant',color:'#1677ff',guide:'account-antbank',note:'虚拟银行 · 游客可开'},
- {id:'mox',name:'Mox Bank',mark:'Mox',color:'#111111',guide:'account-mox',note:'CNID 资格先核对'}
+ {id:'ant',name:'蚂蚁银行',mark:'Ant',color:'#1677ff',guide:'account-antbank',note:'官网只列香港居民'},
+ {id:'mox',name:'Mox Bank',mark:'Mox',color:'#111111',guide:'account-mox',note:'访港邀请制'}
 ];
 var BANK_BY_GUIDE={};
 BANKS.forEach(function(b){BANK_BY_GUIDE[b.guide]=b});
@@ -34,8 +34,8 @@ function bankOf(g){
 /* 关键数字徽章：只写攻略标题/正文已有口径，不新编政策数字 */
 var GUIDE_METRIC={
  'account-overview':['先读','全局框架'],'account-2026-rules':['2027','规则变化'],
- 'card-hsbc-pulse':['4.4%','返现上限'],'card-hsbc-red':['4%','网购返现'],
- 'card-citic-gba':['10%','返现上限'],'account-welab':['3%','消费返现'],
+ 'card-hsbc-pulse':['2027改制','Pulse回赠'],'card-hsbc-red':['4%','网购返现'],
+ 'card-citic-gba':['HK$400','月上限'],'account-welab':['1%','海外回赠'],
  'card-cnid-list':['CNID','可办清单'],'account-doc':['最大卡点','住址证明'],
  'account-za':['线上','虚拟银行'],'account-hsbc':['One','两档账户'],
  'card-first':['第一张','选卡顺序'],'account-boc':['跨境','人民币路径']

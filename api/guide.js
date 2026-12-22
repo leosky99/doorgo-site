@@ -48,6 +48,7 @@ function loadGuides() {
       const ov = fs.readFileSync(path.join(process.cwd(), 'content-2027.js'), 'utf8');
       global.GUIDES = GUIDES;
       new Function(ov)();
+      try { new Function(fs.readFileSync(path.join(process.cwd(), 'content-update.js'), 'utf8'))(); } catch (e) {}
       GUIDES = global.GUIDES;
     } catch (e) {}
     return GUIDES;
