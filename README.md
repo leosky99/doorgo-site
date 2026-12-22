@@ -7,7 +7,7 @@
 | 文件 | 职责 |
 |---|---|
 | `index.html` | 首页骨架（Hero 双入口 / 攻略库 / 脚本付费墙 / 攻略包 / FAQ） |
-| `styles.css` | 全部样式。设计 token 在 `:root`（颜色/圆角/字体），间距走 4/8/12/16/24/32/48/64 阶梯 |
+| `styles.css` | 全部样式（Liquid Glass 大玻璃）。设计 token 在 `:root`：玻璃材质（--glass/--blur/高光描边）、圆角三档 14/22/32、系统字体栈 |
 | `app.js` | 首页渲染：攻略筛选搜索、脚本目录与解锁、滚动动效 |
 | `guides-data.js` | 攻略基础内容库（38 篇中的原始层） |
 | `content-revisions.js` | 内容更新层（叠加在基础库上） |
@@ -32,4 +32,4 @@
 
 ## 设计约定
 
-墨绿 + 米白 + 金，香港银行防伪底纹（guilloché）母题；思源宋体标题 / 思源黑体正文 / 等宽数字；圆角三档（6/12/20）；线性 SVG 图标，不用 emoji；动画克制并尊重 `prefers-reduced-motion`。
+Apple 式 Liquid Glass 大玻璃（2026-12-22 Leo 定版，取代墨绿米白防伪纹版）：浅灰底 + 环境光晕（薄荷/天蓝/暖金 radial，fixed 不滚动），悬浮胶囊毛玻璃导航，卡片/按钮/页脚统一玻璃材质（backdrop blur+saturate、半透明白、高光描边 inset highlight、柔和大阴影），大圆角 14/22/32，系统字体（SF/PingFang）大字细字重紧字距，品牌深绿只作强调色、金色只作点缀。弹簧曲线 cubic-bezier(.32,.72,.24,1)；移动端降模糊半径保帧率；无 backdrop-filter 时降级为近实色；尊重 `prefers-reduced-motion`。不用 emoji 图标、英文 eyebrow、廉价渐变。
