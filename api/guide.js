@@ -39,6 +39,17 @@ function loadGuides() {
     } catch (e) {
       GUIDES = base;
     }
+    try {
+      ['content-deep-a.js','content-deep-b.js'].forEach(function(f){
+        try { new Function(fs.readFileSync(path.join(process.cwd(), f), 'utf8') + ';global.__deep=typeof DEEP_A!=="undefined"?DEEP_A:(typeof DEEP_B!=="undefined"?DEEP_B:{});')();
+          if (f.indexOf('-a')>-1) global.DEEP_A = global.__deep; else global.DEEP_B = global.__deep;
+        } catch(e) {}
+      });
+      const ov = fs.readFileSync(path.join(process.cwd(), 'content-2027.js'), 'utf8');
+      global.GUIDES = GUIDES;
+      new Function(ov)();
+      GUIDES = global.GUIDES;
+    } catch (e) {}
     return GUIDES;
   } catch (e) {
     return [];
@@ -61,8 +72,8 @@ function renderBlocks(content) {
     else if (b.type === 'h3') out += '<h3>' + esc(b.text) + '</h3>';
     else if (b.type === 'p') out += '<p>' + esc(b.text) + '</p>';
     else if (b.type === 'info') out += '<p class="note">' + esc(b.text) + '</p>';
-    else if (b.type === 'tip') out += '<p class="tip">💡 ' + esc(b.text) + '</p>';
-    else if (b.type === 'warn') out += '<p class="warn">⚠️ ' + esc(b.text) + '</p>';
+    else if (b.type === 'tip') out += '<p class="tip">' + esc(b.text) + '</p>';
+    else if (b.type === 'warn') out += '<p class="warn">' + esc(b.text) + '</p>';
     else if (b.type === 'ul' && Array.isArray(b.items)) {
       out += '<ul>' + b.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
     } else if (b.type === 'ol' && Array.isArray(b.items)) {
@@ -74,7 +85,10 @@ function renderBlocks(content) {
           return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table>';
     }
-    // buy / referral 等交互型区块在 SSR 页里忽略（由前端 JS 处理）
+    else if (b.type === 'buy' && /^https:\/\/buy\.stripe\.com\//.test(b.url || '')) {
+      out += '<div class="buy-box"><a class="btn gold" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.text || '立即购买') + '</a></div>';
+    }
+    // referral 占位区块不渲染
   });
   return out;
 }
@@ -115,7 +129,7 @@ module.exports = function (req, res) {
       logo: { '@type': 'ImageObject', url: SITE + '/assets/logo.png' }
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    datePublished: g.updated || '2026-08-18',
+    datePublished: g.published || '2026-08-18',
     dateModified: g.updated || '2026-08-18',
     articleSection: CAT_NAME[g.cat] || '攻略',
     keywords: tags.join(', ')
@@ -132,67 +146,39 @@ module.exports = function (req, res) {
     ]
   });
 
+  const tocItems = (g.content || []).filter(function(b){return b.type==='h2'}).map(function(b,i){return '<a href="#s'+i+'">'+esc(b.text)+'</a>'}).join('');
+  let h2i = 0;
+  const bodyWithIds = bodyHtml.replace(/<h2>/g, function(){ return '<h2 id="s'+(h2i++)+'">'; });
+  const related = guides.filter(function(x){return x.id!==g.id && x.cat===g.cat}).slice(0,3)
+    .map(function(x){return '<a class="card" href="/guide/'+encodeURIComponent(x.id)+'"><div class="cat">'+esc(CAT_NAME[x.cat]||'攻略')+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.desc||'')+'</p></a>'}).join('');
   const html = '<!DOCTYPE html>\n<html lang="zh-Hans">\n<head>\n' +
-    '<meta charset="UTF-8">\n' +
-    '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
-    '<meta name="theme-color" content="#0B6E5C">\n' +
-    '<title>' + esc(title) + '</title>\n' +
+    '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+    '<meta name="theme-color" content="#0a3d33">\n<title>' + esc(title) + '</title>\n' +
     '<meta name="description" content="' + esc(desc) + '">\n' +
-    '<meta name="keywords" content="' + esc(tags.join(',')) + '">\n' +
     '<link rel="canonical" href="' + esc(url) + '">\n' +
-    '<meta property="og:type" content="article">\n' +
-    '<meta property="og:title" content="' + esc(title) + '">\n' +
-    '<meta property="og:description" content="' + esc(desc) + '">\n' +
-    '<meta property="og:url" content="' + esc(url) + '">\n' +
+    '<meta property="og:type" content="article">\n<meta property="og:title" content="' + esc(title) + '">\n' +
+    '<meta property="og:description" content="' + esc(desc) + '">\n<meta property="og:url" content="' + esc(url) + '">\n' +
     '<meta property="og:site_name" content="' + SITE_NAME + '">\n' +
     '<meta property="og:image" content="' + SITE + '/assets/og-cover.png">\n' +
-    '<meta property="og:locale" content="zh_CN">\n' +
     '<meta name="twitter:card" content="summary_large_image">\n' +
-    '<meta name="twitter:title" content="' + esc(title) + '">\n' +
-    '<meta name="twitter:description" content="' + esc(desc) + '">\n' +
-    '<meta name="twitter:image" content="' + SITE + '/assets/og-cover.png">\n' +
-    '<link rel="icon" href="/assets/favicon.png">\n' +
+    '<link rel="icon" href="/assets/favicon.png">\n<link rel="stylesheet" href="/styles.css">\n' +
     '<script type="application/ld+json">' + jsonLd + '</script>\n' +
-    '<script type="application/ld+json">' + crumbs + '</script>\n' +
-    '<style>' +
-    'body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;' +
-    'color:#20323A;line-height:1.85;margin:0;background:#fff}' +
-    '.wrap{width:min(760px,calc(100% - 40px));margin:0 auto;padding:32px 0 80px}' +
-    'header.site{border-bottom:1px solid #D8E5E1;padding:14px 0;margin-bottom:26px}' +
-    'header.site a{color:#064D40;font-weight:800;text-decoration:none;font-size:1.1rem}' +
-    'h1{color:#064D40;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.3;margin:10px 0 14px}' +
-    '.meta{color:#64747D;font-size:.85rem;margin-bottom:24px}' +
-    '.tag{display:inline-block;background:#E7F2EF;color:#0B6E5C;border-radius:999px;' +
-    'padding:3px 11px;font-size:.78rem;margin:0 6px 6px 0}' +
-    'h2{color:#064D40;font-size:1.3rem;margin:30px 0 12px}' +
-    'h3{color:#0B6E5C;font-size:1.08rem;margin:22px 0 10px}' +
-    'p{margin:12px 0}' +
-    'ul,ol{margin:12px 0;padding-left:24px}li{margin:7px 0}' +
-    'table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.9rem}' +
-    'th,td{border:1px solid #D8E5E1;padding:9px 11px;text-align:left}' +
-    'th{background:#F3FAF8;color:#064D40}' +
-    '.note{background:#F3FAF8;border-left:3px solid #0B6E5C;padding:11px 14px;border-radius:8px;font-size:.92rem}' +
-    '.tip{background:#F7F0DE;border-left:3px solid #C8A24B;padding:11px 14px;border-radius:8px;font-size:.92rem}' +
-    '.warn{background:#FDF0EE;border-left:3px solid #C75A4B;padding:11px 14px;border-radius:8px;font-size:.92rem}' +
-    '.cta{display:inline-block;background:#0B6E5C;color:#fff;padding:12px 24px;border-radius:999px;' +
-    'text-decoration:none;font-weight:750;margin:22px 0}' +
-    'footer{border-top:1px solid #D8E5E1;margin-top:50px;padding-top:20px;color:#64747D;font-size:.85rem}' +
-    'footer a{color:#0B6E5C}' +
-    '</style>\n</head>\n<body>\n' +
-    '<div class="wrap">\n' +
-    '<header class="site"><a href="/">DoorGo</a></header>\n' +
-    '<nav style="font-size:.85rem;color:#64747D;margin-bottom:8px">' +
-    '<a href="/" style="color:#0B6E5C;text-decoration:none">首页</a> › ' +
-    esc(CAT_NAME[g.cat] || '攻略') + '</nav>\n' +
+    '<script type="application/ld+json">' + crumbs + '</script>\n</head>\n<body>\n' +
+    '<header><div class="wrap nav"><a class="brand" href="/"><img src="/assets/logo.png" alt="DoorGo" width="36" height="36">DoorGo<small>开户 · 办卡 · 脚本</small></a>' +
+    '<nav class="nav-links" style="display:flex"><a href="/#guides">攻略库</a><a href="/#scripts">脚本</a><a href="/#paid">付费攻略包</a><a href="/#about">关于</a></nav></div></header>\n' +
+    '<main class="wrap"><article class="article">\n' +
+    '<div class="cat" style="color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.08em">' + esc(CAT_NAME[g.cat] || '攻略') + '</div>\n' +
     '<h1>' + esc(g.title) + '</h1>\n' +
-    '<div class="meta">' + esc(g.desc || '') + '</div>\n' +
-    (tags.length ? '<div>' + tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>\n' : '') +
-    '<article>\n' + bodyHtml + '\n</article>\n' +
-    '<a class="cta" href="/#guide=' + encodeURIComponent(g.id) + '">在 DoorGo 打开完整版 →</a>\n' +
-    '<footer>本站内容为流程科普与攻略整理，仅供参考，政策以各银行官方为准。' +
-    ' <a href="/">返回首页</a></footer>\n' +
-    '</div>\n</body>\n</html>';
-
+    '<div class="meta"><span>' + esc(g.desc || '') + '</span>' + (g.updated ? '<span>更新 <span class="num">' + esc(g.updated) + '</span></span>' : '') +
+    '<button class="btn ghost" style="min-height:36px;padding:4px 12px" onclick="navigator.clipboard.writeText(location.href).then(function(){this.textContent=\'链接已复制\'}.bind(this))">复制分享链接</button></div>\n' +
+    (tocItems ? '<nav class="toc"><b>目录</b>' + tocItems + '</nav>\n' : '') +
+    bodyWithIds + '\n' +
+    (related ? '<div class="related"><h2>相关攻略</h2><div class="grid">' + related + '</div></div>\n' : '') +
+    '</article></main>\n' +
+    '<footer><div class="wrap"><div class="cols"><div><h3>DoorGo</h3><p>港澳开户、香港信用卡攻略与圈X脚本工具。信息整理，不构成金融建议；政策以官方公示为准。</p></div>' +
+    '<div><h3>导航</h3><a href="/#guides">攻略库</a><a href="/#scripts">脚本工具</a><a href="/#paid">付费攻略包</a></div>' +
+    '<div><h3>说明</h3><a href="/terms.html">退款与隐私条款</a></div></div>' +
+    '<div class="fine">© 2026 DoorGo</div></div></footer>\n</body>\n</html>';
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
   return res.status(200).send(html);

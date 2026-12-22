@@ -3,50 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0B6E5C">
-<title>DoorGo｜港澳开户、香港信用卡与跨境金融攻略</title>
-<meta name="description" content="DoorGo 提供香港开户、香港信用卡与跨境金融流程攻略：材料清单、办理步骤、常见坑点、风险提示与实用对比，帮助你先看懂再行动。">
-<meta property="og:title" content="DoorGo｜港澳开户、香港信用卡与跨境金融攻略">
-<meta property="og:description" content="先看懂规则，再准备材料，再行动。DoorGo 专注港澳开户与香港信用卡的实用攻略。">
+<meta name="theme-color" content="#0a3d33">
+<title>DoorGo｜港澳开户、香港信用卡与圈X脚本工具</title>
+<meta name="description" content="DoorGo：港澳开户、香港信用卡攻略（材料清单、步骤、坑点），加上 Quantumult X 签到脚本与抓取合集。先看懂规则，再行动。">
+<meta property="og:title" content="DoorGo｜港澳开户、香港信用卡与圈X脚本工具">
+<meta property="og:description" content="两扇门：开户办卡攻略，签到脚本工具。先看懂规则，再准备材料，再行动。">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DoorGo">
 <meta property="og:url" content="https://getdoorgo.vercel.app/">
 <meta property="og:image" content="https://getdoorgo.vercel.app/assets/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DoorGo｜港澳开户、香港信用卡与跨境金融攻略">
-<meta name="twitter:description" content="先看懂规则，再准备材料，再行动。DoorGo 专注港澳开户与香港信用卡的实用攻略。">
-<meta name="twitter:image" content="https://getdoorgo.vercel.app/assets/og-cover.png">
 <link rel="canonical" href="https://getdoorgo.vercel.app/">
 <link rel="icon" href="assets/favicon.png"><link rel="manifest" href="site.webmanifest">
-<style>
-:root{--green:#0B6E5C;--green-dark:#064D40;--green-soft:#E7F2EF;--mint:#F3FAF8;--text:#20323A;--muted:#64747D;--line:#D8E5E1;--gold:#C8A24B;--gold-soft:#F7F0DE;--red:#C75A4B;--red-soft:#FDF0EE;--shadow:0 16px 42px -24px rgba(6,77,64,.28)}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:#fff;line-height:1.75;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:850;color:var(--green-dark);white-space:nowrap}.brand .logo{width:38px;height:38px;border-radius:11px;overflow:hidden}.nav-links{display:flex;align-items:center;gap:26px;color:var(--muted);font-size:.94rem;font-weight:650}.nav-links a:hover{color:var(--green)}.nav-cta{padding:8px 15px;border-radius:999px;background:var(--green);color:#fff!important}.menu-toggle{display:none;border:0;background:none;color:var(--green);font-size:1.55rem;cursor:pointer}
-.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 88% 10%,rgba(11,110,92,.13),transparent 28%),linear-gradient(180deg,var(--mint),#fff 88%);padding:82px 0 66px}.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:50px;align-items:center}.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;padding:7px 13px;border-radius:999px;color:var(--green);font-size:.84rem;font-weight:750;box-shadow:0 8px 25px -20px rgba(6,77,64,.4)}.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}.hero h1{font-size:clamp(2.15rem,5vw,3.65rem);line-height:1.18;color:var(--green-dark);letter-spacing:-.035em;margin:18px 0}.hero h1 .accent{color:var(--green)}.hero-lead{max-width:650px;color:var(--muted);font-size:1.06rem;margin-bottom:26px}.hero-cta{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;border:0;background:var(--green);color:#fff;font-weight:750;cursor:pointer;transition:.2s;box-shadow:0 10px 25px -17px rgba(11,110,92,.55)}.btn:hover{background:var(--green-dark);transform:translateY(-1px)}.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--green);box-shadow:none}.btn.ghost:hover{background:var(--green-soft)}.hero-note{margin-top:15px;color:#718089;font-size:.82rem}.hero-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}.hero-panel .panel-kicker{color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}.hero-panel h2{color:var(--green-dark);font-size:1.25rem;margin:7px 0 8px}.hero-panel p{color:var(--muted);font-size:.88rem;margin-bottom:18px}.path{display:grid;gap:10px}.path-item{display:grid;grid-template-columns:34px 1fr;gap:11px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--mint)}.path-no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:.76rem;font-weight:800}.path-item strong{display:block;color:var(--green-dark);font-size:.92rem}.path-item span{color:var(--muted);font-size:.78rem}
-.trust-strip{padding:18px 0;border-bottom:1px solid var(--line);background:#fff}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.trust-item{padding:13px 14px;border-radius:14px;background:var(--mint);text-align:center}.trust-item strong{display:block;color:var(--green-dark);font-size:.9rem}.trust-item span{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
-section{padding:76px 0}.sec-head{max-width:720px;margin:0 auto 34px}.sec-head.center{text-align:center}.eyebrow{color:var(--gold);font-weight:800;font-size:.77rem;letter-spacing:.13em;text-transform:uppercase}.sec-head h2{color:var(--green-dark);font-size:clamp(1.75rem,3.4vw,2.25rem);line-height:1.3;margin:7px 0 11px}.sec-head p{color:var(--muted);font-size:.98rem}
-#start{background:#fff}.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.choice{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff;transition:.2s}.choice:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#BFD7D1}.choice .icon{font-size:1.8rem}.choice h3{color:var(--green-dark);font-size:1.08rem;margin:10px 0 6px}.choice p{color:var(--muted);font-size:.88rem;line-height:1.65;margin-bottom:14px}.choice a{color:var(--green);font-weight:750;font-size:.86rem}
-#guides{background:var(--mint)}.search-bar{max-width:650px;margin:0 auto 16px;position:relative}.search-bar input{width:100%;padding:15px 20px 15px 48px;border:1px solid var(--line);border-radius:999px;background:#fff;outline:none;color:var(--text)}.search-bar input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(11,110,92,.08)}.search-bar .s-ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted)}.guide-note{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:24px}.cat-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}.cat-nav button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:9px 17px;border-radius:999px;font-weight:700;font-size:.86rem;cursor:pointer}.cat-nav button.active{background:var(--green);border-color:var(--green);color:#fff}.guide-grid{display:block}.acc-group{margin-bottom:25px}.group-title{width:100%;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;padding:16px 18px;border-radius:16px;color:var(--green-dark);cursor:pointer;text-align:left}.group-title span:first-child{font-weight:850}.acc-count{background:var(--mint);padding:3px 10px;border-radius:999px;color:var(--muted);font-size:.78rem;font-weight:700}.acc-arrow{color:var(--green)}.group-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding-top:18px}.guide{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;transition:.25s}.guide:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#BFD7D1}.guide .thumb{position:relative;aspect-ratio:16/8;display:grid;place-items:center;font-size:2.35rem}.guide .thumb.t1{background:linear-gradient(140deg,#DCF1EC,#B7DED2)}.guide .thumb.t2{background:linear-gradient(140deg,#F7F0DE,#EADFC0)}.guide .thumb.t3{background:linear-gradient(140deg,#E5EDF5,#C8D9E9)}.guide .cat{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);padding:4px 9px;border-radius:999px;color:var(--green-dark);font-size:.7rem;font-weight:800}.guide .soon{position:absolute;right:12px;top:12px;border-radius:999px;color:#fff;padding:4px 9px;font-size:.7rem;font-weight:800}.guide .g-body{padding:21px}.guide .g-body h3{color:var(--green-dark);font-size:1.06rem;line-height:1.5;margin-bottom:8px}.guide .g-body p{color:var(--muted);font-size:.86rem;line-height:1.65}.guide .g-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;color:#788891;font-size:.75rem}.guide .g-more{margin-top:15px;color:var(--green);font-size:.84rem;font-weight:800}
-.editorial{background:#fff}.editorial-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}.editorial-card{border:1px solid var(--line);border-radius:20px;background:#fff;padding:26px}.editorial-card h3{color:var(--green-dark);font-size:1.05rem;margin-bottom:10px}.editorial-card p,.editorial-card li{color:var(--muted);font-size:.88rem;line-height:1.7}.editorial-card ul{padding-left:20px}.standard-list{display:grid;gap:12px}.standard-item{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}.standard-item>b{color:var(--green)}.standard-item div>b{color:var(--green-dark);display:block;font-size:.88rem}.standard-item span{color:var(--muted);font-size:.8rem}
-.article-hero{background:linear-gradient(180deg,var(--mint),#fff);padding:54px 0 28px;text-align:center}.article-hero .cat{display:inline-block;background:var(--green);color:#fff;padding:4px 13px;border-radius:999px;font-size:.72rem;font-weight:800;margin-bottom:14px}.article-hero h1{max-width:820px;margin:0 auto 10px;color:var(--green-dark);font-size:clamp(1.65rem,4.2vw,2.5rem);line-height:1.28}.article-hero .meta{color:var(--muted);font-size:.82rem}.article-body{max-width:800px;margin:0 auto;padding-bottom:72px}.article-tools{position:sticky;top:80px;z-index:30;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;margin-bottom:25px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 20px -18px rgba(0,0,0,.3)}.back-link,.share-btn{color:var(--green);font-weight:750;font-size:.82rem}.share-btn{background:none;border:0;cursor:pointer}.meta-tags{margin-top:12px}.tag-chip{display:inline-block;background:var(--green-soft);color:var(--green-dark);font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;margin:0 4px 4px 0}.article-body h2{color:var(--green-dark);font-size:1.48rem;margin:40px 0 13px;padding-left:13px;border-left:4px solid var(--green)}.article-body h3{color:var(--green-dark);font-size:1.12rem;margin:28px 0 10px}.article-body p{color:var(--text);font-size:1rem;margin-bottom:14px}.article-body ul,.article-body ol{margin:0 0 16px 24px}.article-body li{margin-bottom:8px}.tip-box,.warn-box,.info-box,.referral-box{border-radius:15px;padding:18px 20px;margin:20px 0}.tip-box{background:var(--gold-soft);border:1px solid #ECDFBA}.tip-box b{color:#8A6D2A}.warn-box{background:var(--red-soft);border:1px solid #F0C7C0}.warn-box b{color:#A5463C}.info-box{background:var(--green-soft);border:1px solid var(--line)}.info-box b{color:var(--green-dark)}.referral-box{background:linear-gradient(135deg,#F8F1DF,#FCF9F0);border:1px solid #ECDFBA}.referral-box .ref-title{font-weight:850;color:#8A6D2A;margin-bottom:7px}.referral-box p{color:#6B5A32}.ref-links{display:flex;gap:9px;flex-wrap:wrap}.ref-links a{background:var(--gold);color:#fff;padding:8px 15px;border-radius:999px;font-size:.82rem;font-weight:750}.buy-box{margin:28px 0;text-align:center}.buy-btn{padding:14px 28px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px;margin:20px 0;font-size:.88rem}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--mint);color:var(--green-dark)}.article-end{margin-top:42px;padding:22px;border-radius:18px;background:var(--mint);text-align:center}.article-end p{font-size:.83rem;color:var(--muted)}
-#faq{background:var(--mint)}.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 19px}.faq-item h3{font-size:.95rem;color:var(--green-dark);margin-bottom:7px}.faq-item p{font-size:.83rem;color:var(--muted)}#disclaimer{background:#fff;padding-top:60px;padding-bottom:60px}.disc-box{max-width:900px;margin:0 auto;border:1px solid #ECDFBA;border-radius:18px;background:var(--gold-soft);padding:25px}.disc-box h3{color:#8A6D2A;margin-bottom:10px}.disc-box p{color:#6B5A32;font-size:.86rem;margin-bottom:9px}#contact{background:var(--mint)}.contact-box{max-width:700px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 30px;text-align:center}.contact-box .ico{font-size:2.2rem}.contact-box h2{color:var(--green-dark);margin:8px 0}.contact-box p{color:var(--muted);font-size:.9rem;margin-bottom:20px}.contact-box a.mail{display:inline-flex;background:var(--green);color:#fff;border-radius:999px;padding:11px 23px;font-weight:750}footer{background:var(--green-dark);color:#CBE2DD;padding:48px 0 27px}.foot-inner{text-align:center}.foot-brand{display:flex;justify-content:center;align-items:center;gap:9px;color:#fff;font-size:1.2rem;font-weight:850;margin-bottom:13px}.foot-brand .logo{width:31px;height:31px;border-radius:9px;overflow:hidden}.foot-inner p{font-size:.83rem;max-width:620px;margin:0 auto}.foot-bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:20px;padding-top:18px;color:#A3C1BB;font-size:.76rem}.to-top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green);box-shadow:0 10px 25px -18px rgba(0,0,0,.5);font-size:1.2rem;cursor:pointer;z-index:70}.to-top[hidden]{display:none}
-@media(max-width:900px){.hero-grid,.editorial-grid{grid-template-columns:1fr}.hero{padding-top:62px}.trust-grid{grid-template-columns:repeat(2,1fr)}.choice-grid,.faq-grid{grid-template-columns:1fr}.nav-links{display:none}.nav-links.open{display:flex;position:absolute;left:20px;right:20px;top:70px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;flex-direction:column;align-items:stretch;gap:5px;box-shadow:var(--shadow)}.nav-links.open a{padding:10px 12px}.menu-toggle{display:block}.group-cards{grid-template-columns:1fr}}@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}section{padding:58px 0}.hero{padding:48px 0 50px}.hero h1{font-size:2.2rem}.trust-grid{grid-template-columns:1fr 1fr;gap:9px}.trust-item{padding:11px 8px}.trust-item strong{font-size:.78rem}.trust-item span{font-size:.68rem}.article-tools{top:74px}.article-body{padding-bottom:48px}.article-body p{font-size:.97rem}.hero-cta .btn{width:100%}}
-</style>
+<link rel="stylesheet" href="styles.css">
+<!-- 统计接入位：注册 Plausible 或 Umami 后，把下面一行取消注释并换成自己的域名/ID
+<script defer data-domain="getdoorgo.vercel.app" src="https://plausible.io/js/script.js"></script> -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"内地居民可以开香港银行账户吗？","acceptedAnswer":{"@type":"Answer","text":"可以。多数香港银行接受内地居民亲临分行开户，部分虚拟银行支持线上开户。所需材料、门槛与审核口径各行不同，办理前以银行官网当日公示为准。"}},
+{"@type":"Question","name":"没有香港身份证能办香港信用卡吗？","acceptedAnswer":{"@type":"Answer","text":"部分银行接受内地身份证（CNID）申请指定卡种，通常需要该行账户、存款或入息证明。支持 CNID 的卡种清单见本站信用卡攻略。"}},
+{"@type":"Question","name":"DoorGo 的脚本怎么用？","acceptedAnswer":{"@type":"Answer","text":"脚本为 Quantumult X 重写引用与任务库。付费解锁后点一键导入跳转圈X完成添加，抓取类脚本按说明打开对应 App 触发抓取即可。"}},
+{"@type":"Question","name":"攻略包付款后怎么拿到？","acceptedAnswer":{"@type":"Answer","text":"Stripe 付款成功后自动跳转下载页，服务端核验订单后推送 PDF。下载链接有金额校验与时效限制，请及时保存文件。"}}]}
+</script>
 </head>
 <body>
-<header><div class="wrap nav"><a href="#home" class="brand"><span class="logo"><img src="assets/logo.png" alt="DoorGo" width="38" height="38"></span>DoorGo</a><nav class="nav-links" id="navLinks" aria-label="主导航"><a href="#start">从这里开始</a><a href="#guides">攻略库</a><a href="#faq">常见问题</a><a href="#disclaimer">内容说明</a><a class="nav-cta" href="#contact">联系我们</a></nav><button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" onclick="var n=document.getElementById('navLinks');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button></div></header>
-<main>
-<section class="hero" id="home"><div class="wrap hero-grid"><div><span class="badge"><span class="dot"></span>DoorGo · 港澳金融攻略</span><h1>先看懂规则，<br><span class="accent">再准备材料，再行动。</span></h1><p class="hero-lead">专注香港开户、香港信用卡与跨境金融流程科普。把复杂规则拆成清单、步骤、对比和风险提示，帮你减少无效准备与踩坑。</p><div class="hero-cta"><a class="btn" href="#guides">开始看攻略 →</a><a class="btn ghost" href="#start">我该从哪篇看？</a></div><p class="hero-note">不代办 · 不陪开户 · 不提供规避监管方案 · 具体政策以机构官方信息为准</p></div><aside class="hero-panel"><div class="panel-kicker">Start here</div><h2>不知道看哪篇？按这个顺序</h2><p>不用从几十篇内容里盲找，先判断你的目标，再进入对应专题。</p><div class="path"><div class="path-item"><span class="path-no">1</span><div><strong>确认你的目的</strong><span>储蓄、跨境收款、信用卡还是投资</span></div></div><div class="path-item"><span class="path-no">2</span><div><strong>看材料与门槛</strong><span>证件、住址、收入、资金来源等</span></div></div><div class="path-item"><span class="path-no">3</span><div><strong>再看具体银行</strong><span>比较开户方式、费用和适用人群</span></div></div></div></aside></div></section>
-<div class="trust-strip"><div class="wrap trust-grid"><div class="trust-item"><strong>流程拆解</strong><span>把复杂步骤讲清楚</span></div><div class="trust-item"><strong>材料清单</strong><span>出发前先准备</span></div><div class="trust-item"><strong>横向对比</strong><span>少走重复路线</span></div><div class="trust-item"><strong>风险提示</strong><span>不鼓励灰色操作</span></div></div></div>
-<section id="start"><div class="wrap"><div class="sec-head center"><div class="eyebrow">Choose your path</div><h2>你现在最想解决什么？</h2><p>从目标切入，比直接搜银行名称更容易找到真正有用的内容。</p></div><div class="choice-grid"><div class="choice"><div class="icon">🏦</div><h3>我想开香港银行账户</h3><p>先看开户总览、材料清单、住址证明、开户方式与不同银行的差异。</p><a href="#guides" onclick="setTimeout(function(){var b=document.querySelector('[data-cat=account]');if(b)b.click()},50)">进入开户攻略 →</a></div><div class="choice"><div class="icon">💳</div><h3>我想申请香港信用卡</h3><p>重点了解申请条件、证件、收入材料、年费/奖励与审批时的常见问题。</p><a href="#guides" onclick="setTimeout(function(){var b=document.querySelector('[data-cat=card]');if(b)b.click()},50)">进入信用卡攻略 →</a></div><div class="choice"><div class="icon">🧭</div><h3>我还不知道选什么</h3><p>从“开户总览”开始，先把账户类型、用途和材料框架搞清楚，再决定下一步。</p><a href="#guides">从总览开始 →</a></div></div></div></section>
-<section id="guides"><div class="wrap"><div class="sec-head center"><div class="eyebrow">Guides</div><h2>DoorGo 攻略内容库</h2><p>按主题阅读，也可以直接搜索关键词。每篇内容都会标注更新时间，涉及费用、门槛与政策时请进一步核对官方信息。</p></div><div class="search-bar"><span class="s-ico">🔍</span><input id="searchInput" type="search" autocomplete="off" placeholder="搜索：香港开户 / 住址证明 / 汇丰 / 信用卡…" aria-label="搜索攻略"></div><div class="guide-note">建议搜索“用途 + 问题”，例如：香港开户 住址证明、香港信用卡 CNID</div><div class="cat-nav" id="catNav" aria-label="攻略分类"><button type="button" class="active" data-cat="all">全部</button><button type="button" data-cat="account">🏦 开户攻略</button><button type="button" data-cat="card">💳 信用卡</button><button type="button" data-cat="paid">💎 付费服务</button></div><div class="guide-grid" id="guideGrid"></div></div></section>
-<section class="editorial"><div class="wrap"><div class="sec-head center"><div class="eyebrow">Editorial standard</div><h2>我们怎么写这些攻略</h2><p>金融类信息最怕“看起来很确定，实际上已经变了”。所以 DoorGo 更强调出处、时间和边界。</p></div><div class="editorial-grid"><div class="editorial-card"><h3>每篇内容优先解决 4 个问题</h3><div class="standard-list"><div class="standard-item"><b>①</b><div><b>适合谁</b><span>明确适用人群与不适用的情况。</span></div></div><div class="standard-item"><b>②</b><div><b>准备什么</b><span>把证件、地址、收入等材料拆成检查清单。</span></div></div><div class="standard-item"><b>③</b><div><b>怎么走</b><span>按办理顺序说明，减少来回跑和无效准备。</span></div></div><div class="standard-item"><b>④</b><div><b>哪里有风险</b><span>把高频踩坑点与合规边界放在正文中，而不是藏在最后。</span></div></div></div></div><div class="editorial-card"><h3>阅读时请特别留意</h3><ul><li>银行政策、费率、奖励活动和审批标准可能变化。</li><li>“用户经验”不等于“机构官方规则”，不要把个案当成统一规则。</li><li>涉及投资、税务、法律或资金来源的问题，应以官方或专业意见为准。</li><li>本站不提供代办、套资料、做假证明、规避审核等服务。</li></ul></div></div></div></section>
-<section id="faq"><div class="wrap"><div class="sec-head center"><div class="eyebrow">FAQ</div><h2>常见问题</h2><p>先把最容易误解的几个问题讲清楚。</p></div><div class="faq-grid"><div class="faq-item"><h3>DoorGo 是银行或持牌机构吗？</h3><p>不是。DoorGo 是信息整理与攻略网站，不代表任何银行、信用卡机构或金融产品提供方。</p></div><div class="faq-item"><h3>攻略里的“能开”是不是保证？</h3><p>不是。是否开户、申卡、获批及具体条件均由相关机构独立审核，本站不作保证。</p></div><div class="faq-item"><h3>为什么同一家银行，不同人结果不同？</h3><p>机构可能综合身份、资料、用途、账户历史、风险评估等因素审核，个人经验不能视为统一规则。</p></div><div class="faq-item"><h3>看完攻略还应该做什么？</h3><p>出发或申请前，重新查看相关机构官网、App、客服或分行给出的最新要求，并以最新信息为准。</p></div></div></div></section>
-<section id="disclaimer"><div class="wrap"><div class="disc-box"><h3>⚠️ 内容与风险说明</h3><p>本站内容仅用于信息整理与学习参考，不构成投资、税务、法律、开户、信用卡申请或其他专业建议。银行开户政策、信用卡条件、收费、优惠及审批结果可能随时调整。</p><p>本文中的具体日期、门槛、费用和用户经验均应以相关机构最新公开信息为准。对于可能影响资金安全、合规或法律责任的事项，请不要仅凭本站文章作决定。</p><p>本站不提供代办、中介、陪同开户、虚假材料、套现、规避审核或规避监管服务。</p></div></div></section>
-<section id="contact"><div class="wrap"><div class="contact-box"><div class="ico">✉️</div><h2>联系 DoorGo</h2><p>发现内容错误、过时信息或希望补充某家银行/信用卡资料，可以通过邮箱联系。</p><a class="mail" href="mailto:leosky995@gmail.com">leosky995@gmail.com</a></div></div></section>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><img src="assets/logo.png" alt="DoorGo" width="36" height="36">DoorGo<small>开户 · 办卡 · 脚本</small></a>
+<button class="menu-toggle" id="menuToggle" aria-label="菜单"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav-links" id="navLinks">
+<a href="#guides">攻略库</a><a href="#simulator">开户模拟</a><a href="#scripts">脚本</a><a href="#paid">付费攻略包</a><a href="#about">关于</a>
+<a class="nav-cta" href="#paid">攻略包 US$9.90</a>
+</nav></div></header>
+<main id="top">
+<div class="hero"><div class="wrap hero-in">
+<h1>两扇门，<em>一扇通向香港账户，</em>一扇通向自动签到。</h1>
+<p class="hero-lead">港澳开户与香港信用卡攻略，写清材料、步骤和坑点；Quantumult X 签到脚本与抓取合集，导入就能跑。先看懂规则，再行动。</p>
+<div class="doors">
+<a class="door" href="#guides"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+<h2>我要开户办卡</h2><p>38 篇攻略：各行开户门槛、CNID 办卡清单、迎新与返现算法。</p><div class="go">进入攻略库</div></a>
+<a class="door" href="#scripts"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
+<h2>我要签到脚本</h2><p>抓取合集、签到任务库、功能增强，圈X 一键导入，持续维护更新。</p><div class="go">查看脚本目录</div></a>
+</div>
+<div class="hero-stats">
+<div><b class="num">38</b><span>篇金融攻略</span></div>
+<div><b class="num">12</b><span>个脚本与合集</span></div>
+<div><b class="num">2027</b><span>框架复核中</span></div>
+</div>
+</div></div>
+<section id="guides"><div class="wrap">
+<div class="sec-head"><h2>攻略库</h2><p>头部文章已按 2027 框架复核，政策以银行官方公示为准</p></div>
+<div class="filters" id="catNav"></div>
+<div class="grid" id="guideGrid"></div>
+</div></section>
+<section id="simulator"><div class="wrap">
+<div class="sec-head"><h2>开户模拟器</h2><p>模拟演示 · 不涉及真实开户 · 不收集不上传任何资料</p></div>
+<div class="sim-box" id="simRoot"></div>
+</div></section>
+<section id="scripts"><div class="wrap">
+<div class="sec-head"><h2>脚本工具</h2><p>目录公开，导入链接付费解锁 · Quantumult X 专用</p></div>
+<div class="filters" id="scriptNav"></div>
+<div class="grid" id="scriptGrid"></div>
+<div class="unlock">
+<div><h3>解锁全部脚本导入链接</h3>
+<p>付款后把 Stripe 订单号（session_id）填进来，服务端核验通过即发放全部一键导入链接与引用行。定价确认中，见下方档位。</p></div>
+<form id="unlockForm"><input id="sessionInput" placeholder="cs_live_… 订单号" autocomplete="off">
+<button class="btn gold" type="submit">核验解锁</button></form>
+</div>
+<div class="tiers">
+<div class="tier"><h3>单脚本</h3><div class="price">待定价</div><p>任选 1 个脚本的导入链接，适合只缺一个抓取/任务的用户。</p></div>
+<div class="tier"><h3>全集包</h3><div class="price">待定价</div><p>全部脚本 + 后续新增，持续维护更新。主推档。</p></div>
+<div class="tier"><h3>订阅</h3><div class="price">待定价</div><p>按月/年订阅，含优先答疑与新脚本抢先用。</p></div>
+</div>
+</div></section>
+<section id="paid"><div class="wrap">
+<div class="sec-head"><h2>付费攻略包</h2><p>38 篇攻略打包 PDF，离线随时查</p></div>
+<div class="paid-grid">
+<div>
+<h3 style="font-family:var(--serif);color:var(--pine);font-size:22px;margin-bottom:12px">为什么买打包版</h3>
+<p style="color:var(--muted)">免费文章一篇篇看，攻略包把开户路径、办卡顺序、材料清单和避坑点按决策顺序编排成一份完整手册：先开哪家、再办哪张、每一步带什么、哪里最容易被拒。付款后服务端核验订单自动推送 PDF，下载链接带金额校验与时效，请及时保存。</p>
+<p style="color:var(--muted);margin-top:12px">退款与隐私条款见<a href="terms.html" style="color:var(--pine2);text-decoration:underline">条款页</a>。内容为信息整理，不构成金融建议；政策以银行官方公示为准。</p>
+</div>
+<div class="price-card">
+<div>DoorGo 攻略包 PDF</div>
+<div class="price">US$9.90</div>
+<ul><li>38 篇攻略完整打包</li><li>开户与办卡决策顺序编排</li><li>材料清单与避坑点汇总</li><li>付款后自动核验下载</li></ul>
+<a class="btn gold" href="https://buy.stripe.com/28EcN75K7exG4bP44TbQY01" target="_blank" rel="noopener noreferrer" style="width:100%">用 Stripe 购买</a>
+</div>
+</div></div></section>
+<section id="about" style="background:var(--paper2);border-top:1px solid var(--line)"><div class="wrap">
+<div class="sec-head"><h2>常见问题</h2></div>
+<details><summary>内地居民可以开香港银行账户吗？</summary><p>可以。多数香港银行接受内地居民亲临分行开户，部分虚拟银行支持线上开户。材料、门槛与审核口径各行不同，办理前以银行官网当日公示为准。</p></details>
+<details><summary>没有香港身份证能办香港信用卡吗？</summary><p>部分银行接受内地身份证（CNID）申请指定卡种，通常需要该行账户、存款或入息证明。清单见攻略库信用卡分类。</p></details>
+<details><summary>脚本怎么用？安全吗？</summary><p>脚本为 Quantumult X 重写引用与任务库，付费解锁后一键导入。抓取类脚本只在本机抓取你自己账号的签到凭证，凭证保存在你自己的设备/配置里。脚本会随 App 改版失效，维护更新包含在全集包内。</p></details>
+<details><summary>付款后怎么拿到攻略包 / 脚本链接？</summary><p>攻略包付款成功自动跳转下载；脚本把 Stripe 订单号填入上方解锁框，服务端核验后发放。遇到问题看条款页的联系方式。</p></details>
+</div></section>
 </main>
-<footer><div class="wrap foot-inner"><div class="foot-brand"><span class="logo"><img src="assets/logo.png" alt="DoorGo" width="31" height="31"></span>DoorGo</div><p>港澳开户、香港信用卡与跨境金融攻略。先看懂规则，再准备材料，再行动。</p><div class="foot-bottom">© 2024–2026 DoorGo · 内容仅供参考，不构成专业建议</div></div></footer>
-<script src="guides-data.js"></script><script src="content-revisions.js"></script><script src="app.js"></script>
-</body></html>
+<footer><div class="wrap">
+<div class="cols">
+<div><h3>DoorGo</h3><p>港澳开户、香港信用卡攻略与圈X脚本工具。信息整理，不构成金融建议；政策与活动以银行/App 官方公示为准。</p></div>
+<div><h3>导航</h3><a href="#guides">攻略库</a><a href="#scripts">脚本工具</a><a href="#paid">付费攻略包</a><a href="terms.html">退款与隐私条款</a></div>
+<div><h3>说明</h3><a href="terms.html#refund">退款政策</a><a href="terms.html#privacy">隐私说明</a><a href="terms.html#contact">联系</a></div>
+</div>
+<div class="fine">© 2026 DoorGo · 内容更新至 2026-12-22 · 脚本为个人维护工具，与 Quantumult X 及各 App 官方无关</div>
+</div></footer>
+<div class="toast" id="toast"></div>
+<script src="guides-data.js" defer></script>
+<script src="content-revisions.js" defer></script>
+<script src="content-deep-a.js" defer></script>
+<script src="content-deep-b.js" defer></script>
+<script src="content-2027.js" defer></script>
+<script src="scripts-data.js" defer></script>
+<script src="app.js" defer></script>
+<script src="simulator.js" defer></script>
+</body>
+</html>

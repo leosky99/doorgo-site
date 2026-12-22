@@ -46,10 +46,16 @@ module.exports = async (req, res) => {
   if (session.payment_status !== 'paid') {
     return res.status(402).send('该订单尚未完成支付。完成支付后请从 Stripe 成功页跳转回来下载。');
   }
-  // 可选加强：只放行 US$9.90 的攻略包订单（改价后记得同步改这里）
-  // if (session.amount_total !== 990 || session.currency !== 'usd') {
-  //   return res.status(402).send('该订单不是攻略包订单，无法下载。');
-  // }
+  // 金额校验：只放行 US$9.90 的攻略包订单（改价后同步改这里，或设环境变量 GUIDE_AMOUNT_CENTS）
+  var expectCents = Number(process.env.GUIDE_AMOUNT_CENTS || 990);
+  if (session.amount_total !== expectCents || session.currency !== 'usd') {
+    return res.status(402).send('该订单不是攻略包订单，无法下载。');
+  }
+  // 时效限制：订单创建 30 天内可下载（防下载链接无限期流传；过期联系商家补发。
+  // 次数限制需持久化存储（Vercel KV/Upstash），接入后在此按 session_id 计数。）
+  if (session.created && Date.now() / 1000 - session.created > 30 * 86400) {
+    return res.status(402).send('下载链接已超过 30 天时效，请联系商家凭付款邮箱补发。');
+  }
 
   // 2) 核验通过，推送 PDF（文件名可按需改）
   var pdfRes;

@@ -1,42 +1,91 @@
-// DoorGo 攻略站渲染逻辑
-(function () {
-  var grid = document.getElementById('guideGrid'), catNav = document.getElementById('catNav'), searchInput = document.getElementById('searchInput');
-  var currentCat = 'all', currentQuery = '';
-  var CAT_LABEL = { account: '港澳开户', card: '香港信用卡', refund: '付费服务' };
-  function escapeHtml(value){return String(value==null?'':value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
-  function safeUrl(value){try{var u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u.href:'#';}catch(e){return '#';}}
-  function setMeta(property,content){var meta=document.head.querySelector('meta[property="'+property+'"]');if(!meta){meta=document.createElement('meta');meta.setAttribute('property',property);document.head.appendChild(meta);}meta.setAttribute('content',content);}
-  function setArticleMeta(guide){var title=guide.title+'｜DoorGo 港澳开户与信用卡攻略',desc=guide.desc||'DoorGo 港澳开户与香港信用卡实用攻略。';document.title=title;var meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute('content',desc);setMeta('og:title',title);setMeta('og:description',desc);setMeta('og:type','article');}
-  function setHomeMeta(){document.title='DoorGo｜港澳开户、香港信用卡与跨境金融攻略';var meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute('content','DoorGo 提供香港开户、香港信用卡与跨境金融流程攻略：材料清单、办理步骤、常见坑点、风险提示与实用对比。');setMeta('og:title','DoorGo｜港澳开户、香港信用卡与跨境金融攻略');setMeta('og:description','先看懂规则，再准备材料，再行动。DoorGo 专注港澳开户与香港信用卡的实用攻略。');setMeta('og:type','website');}
-  function renderCategoryNav(){if(!catNav)return;var items=[['all','全部'],['account','🏦 开户攻略'],['card','💳 信用卡'],['paid','💎 付费服务']];catNav.innerHTML=items.map(function(item){return '<button type="button" data-cat="'+item[0]+'" class="'+(item[0]===currentCat?'active':'')+'">'+item[1]+'</button>';}).join('');}
-  function matches(g){var categoryMatch=currentCat==='all'||(currentCat==='paid'?!!g.paid:g.cat===currentCat);if(!categoryMatch)return false;if(!currentQuery)return true;var q=currentQuery.toLowerCase();return (g.title+' '+g.desc+' '+(g.tags||[]).join(' ')).toLowerCase().indexOf(q)!==-1;}
-  function cardHtml(g){var tags=(g.tags||[]).slice(0,3).map(function(t){return '<span class="tag-chip">'+escapeHtml(t)+'</span>';}).join('');var meta=[];if(g.updated)meta.push('更新 '+escapeHtml(g.updated));if(g.tags&&g.tags.length)meta.push(g.tags.length+' 个标签');return '<article class="guide" tabindex="0" role="link" aria-label="查看攻略：'+escapeHtml(g.title)+'" onclick="openGuide(\''+g.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openGuide(\''+g.id+'\')}" data-guide-id="'+escapeHtml(g.id)+'"><div class="thumb '+escapeHtml(g.thumb)+'">'+escapeHtml(g.icon)+'<span class="cat">'+escapeHtml(CAT_LABEL[g.cat]||'攻略')+'</span>'+(g.hot?'<span class="soon" style="background:#C75A4B">热门</span>':'')+(g.paid?'<span class="soon" style="background:var(--gold)">'+escapeHtml(g.price||'付费')+'</span>':'')+'</div><div class="g-body"><h3>'+escapeHtml(g.title)+'</h3><p>'+escapeHtml(g.desc)+'</p>'+(tags?'<div class="meta-tags">'+tags+'</div>':'')+(meta.length?'<div class="g-meta">'+meta.join(' · ')+'</div>':'')+'<div class="g-more">阅读全文 →</div></div></article>';}
-  function renderGuides(){renderCategoryNav();var list=GUIDES.filter(matches);if(!list.length){grid.innerHTML='<p style="text-align:center;color:var(--muted);padding:32px">没有找到相关内容，换个关键词试试。</p>';return;}if(currentCat==='all'&&!currentQuery){var groups=[{key:'account',label:'🏦 港澳开户'},{key:'card',label:'💳 香港信用卡'},{key:'paid',label:'💎 付费服务'}],html='';groups.forEach(function(grp){var items=list.filter(function(g){return grp.key==='paid'?!!g.paid:g.cat===grp.key;});if(!items.length)return;html+='<div class="acc-group"><button class="group-title" type="button" onclick="toggleGroup(this)" aria-expanded="false"><span>'+grp.label+'</span><span class="acc-count">'+items.length+' 篇</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="group-cards acc-body" style="display:none">'+items.map(cardHtml).join('')+'</div></div>';});grid.innerHTML=html;}else grid.innerHTML=list.map(cardHtml).join('');}
-  window.toggleGroup=function(btn){var body=btn.nextElementSibling,arrow=btn.querySelector('.acc-arrow');if(!body)return;var isOpen=body.style.display!=='none';body.style.display=isOpen?'none':'grid';btn.setAttribute('aria-expanded',String(!isOpen));if(arrow)arrow.textContent=isOpen?'▾':'▴';};
-  if(catNav)catNav.addEventListener('click',function(e){var btn=e.target.closest('button');if(!btn)return;currentCat=btn.getAttribute('data-cat')||'all';renderGuides();});
-  if(searchInput)searchInput.addEventListener('input',function(){currentQuery=searchInput.value.trim();renderGuides();});
-  window.openGuide=openGuide;window.copyGuideLink=copyGuideLink;window.showHome=showHome;renderGuides();setHomeMeta();
-  function openHashGuide(){var match=(window.location.hash||'').match(/^#guide=([^&]+)/);if(match)openGuide(decodeURIComponent(match[1]));}window.addEventListener('hashchange',openHashGuide);openHashGuide();
-  installTopButton();
-  function installTopButton(){var old=document.querySelector('.to-top');if(old)old.remove();var b=document.createElement('button');b.type='button';b.className='to-top';b.textContent='↑';b.setAttribute('aria-label','回到顶部');b.hidden=true;b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});document.body.appendChild(b);function sync(){b.hidden=window.scrollY<520;}window.addEventListener('scroll',sync,{passive:true});sync();}
-})();
+// DoorGo 新版渲染：攻略库 / 脚本付费墙 / 动效
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+$('#menuToggle').addEventListener('click',function(){$('#navLinks').classList.toggle('open')});
+document.querySelectorAll('#navLinks a').forEach(function(a){a.addEventListener('click',function(){$('#navLinks').classList.remove('open')})});
 
-function escapeHtml(value){return String(value==null?'':value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
-function safeUrl(value){try{var u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u.href:'#';}catch(e){return '#';}}
-function setMeta(property,content){var meta=document.head.querySelector('meta[property="'+property+'"]');if(!meta){meta=document.createElement('meta');meta.setAttribute('property',property);document.head.appendChild(meta);}meta.setAttribute('content',content);}
-function setArticleMeta(guide){var title=guide.title+'｜DoorGo 港澳开户与信用卡攻略',desc=guide.desc||'DoorGo 港澳开户与香港信用卡实用攻略。';document.title=title;var meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute('content',desc);setMeta('og:title',title);setMeta('og:description',desc);setMeta('og:type','article');}
-
-function openGuide(id){
-  var guide=GUIDES.find(function(g){return g.id===id;});if(!guide)return;
-  var CAT_LABEL={account:'港澳开户',card:'香港信用卡',refund:'付费服务'};
-  function safe(v){return escapeHtml(v);}
-  function renderBlock(b){switch(b.type){case'h2':return'<h2>'+safe(b.text)+'</h2>';case'h3':return'<h3>'+safe(b.text)+'</h3>';case'p':return'<p>'+safe(b.text)+'</p>';case'ul':return'<ul>'+b.items.map(function(it){return'<li>'+safe(it)+'</li>';}).join('')+'</ul>';case'ol':return'<ol>'+b.items.map(function(it){return'<li>'+safe(it)+'</li>';}).join('')+'</ol>';case'tip':return'<div class="tip-box"><b>💡 实用 Tips：</b>'+safe(b.text)+'</div>';case'warn':return'<div class="warn-box"><b>⚠️ 注意：</b>'+safe(b.text)+'</div>';case'info':return'<div class="info-box"><b>ℹ️ 说明：</b>'+safe(b.text)+'</div>';case'referral':return'<div class="referral-box"><div class="ref-title">'+safe(b.title||'🎁 我的推荐 / 邀请')+'</div><p>'+safe(b.text)+'</p><div class="ref-links">'+(b.links?b.links.map(function(l){return'<a href="'+safeUrl(l.url)+'" target="_blank" rel="noopener noreferrer">'+safe(l.label)+'</a>';}).join(''):'<span>邀请链接待更新</span>')+'</div></div>';case'buy':return'<div class="buy-box"><a class="btn buy-btn" href="'+safeUrl(b.url)+'" target="_blank" rel="noopener noreferrer">💳 '+safe(b.text)+'</a></div>';case'table':return'<div class="table-wrap"><table><thead><tr>'+b.head.map(function(h){return'<th>'+safe(h)+'</th>';}).join('')+'</tr></thead><tbody>'+b.rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+safe(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';default:return'';}}
-  var tagHtml=(guide.tags||[]).map(function(t){return'<span class="tag-chip">'+safe(t)+'</span>';}).join('');var metaParts=['分类：'+(CAT_LABEL[guide.cat]||'攻略')];if(guide.updated)metaParts.push('更新：'+guide.updated);
-  var updateNote=guide.updated?'本文整理时间：'+safe(guide.updated)+'。涉及银行政策、费率、奖励及审批条件，请在办理前再次核对官方渠道。':'本文涉及的信息可能发生变化，请在办理前再次核对官方渠道。';
-  var sourceBox=guide.sourceNote?'<div class="info-box"><b>📚 信息来源：</b>'+safe(guide.sourceNote)+(guide.sourceUrl?' <a href="'+safeUrl(guide.sourceUrl)+'" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">查看官方资料 →</a>':'')+'</div>':'';
-  var html='<section class="article-hero"><div class="wrap"><div class="cat">'+safe(CAT_LABEL[guide.cat]||'攻略')+'</div><h1>'+safe(guide.title)+'</h1><div class="meta">'+metaParts.join(' · ')+'</div>'+(tagHtml?'<div class="meta-tags">'+tagHtml+'</div>':'')+'</div></section><main class="wrap"><div class="article-body"><nav class="article-tools" aria-label="文章操作"><a class="back-link" href="'+location.pathname+location.search+'">← 返回攻略列表</a><button class="share-btn" type="button" onclick="copyGuideLink(\''+guide.id+'\')">🔗 复制文章链接</button></nav><div class="info-box"><b>📌 更新与核验：</b>'+updateNote+'</div>'+sourceBox+guide.content.map(renderBlock).join('')+'<div class="article-end"><p>以上内容仅供信息参考，银行政策、费率及审批结果请以相关机构最新官方信息为准。</p><a class="btn" href="'+location.pathname+location.search+'">← 返回攻略列表</a></div></div></main>';
-  document.body.innerHTML=html;setArticleMeta(guide);window.history.replaceState(null,'',location.pathname+location.search+'#guide='+encodeURIComponent(guide.id));window.scrollTo(0,0);installArticleReadingTools();
+/* ---- 攻略库 ---- */
+var CAT={account:'港澳开户',card:'香港信用卡',refund:'付费服务'};
+var curCat='all',query='';
+function renderCatNav(){
+ var items=[['all','全部'],['account','港澳开户'],['card','香港信用卡'],['paid','付费']];
+ $('#catNav').innerHTML=items.map(function(i){return '<button class="chip'+(i[0]===curCat?' active':'')+'" data-cat="'+i[0]+'">'+i[1]+'</button>'}).join('')
+  +'<input class="search" id="searchInput" placeholder="搜银行、卡种、材料…" value="'+esc(query)+'">';
+ document.querySelectorAll('#catNav .chip').forEach(function(b){b.addEventListener('click',function(){curCat=b.dataset.cat;renderGuides()})});
+ var si=$('#searchInput');si.addEventListener('input',function(){query=si.value.trim();renderGrid();si.focus()});
 }
-function installArticleReadingTools(){var progress=document.createElement('div');progress.setAttribute('aria-hidden','true');progress.style.cssText='position:fixed;left:0;top:0;width:0;height:3px;background:var(--green);z-index:100;transition:width .05s linear';document.body.appendChild(progress);var topBtn=document.createElement('button');topBtn.type='button';topBtn.className='to-top';topBtn.textContent='↑';topBtn.setAttribute('aria-label','回到顶部');topBtn.hidden=true;topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});document.body.appendChild(topBtn);function sync(){var max=document.documentElement.scrollHeight-window.innerHeight,pct=max>0?(window.scrollY/max)*100:0;progress.style.width=pct+'%';topBtn.hidden=window.scrollY<520;}window.addEventListener('scroll',sync,{passive:true});sync();}
-function copyGuideLink(id){var url=location.origin+location.pathname+location.search+'#guide='+encodeURIComponent(id);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){alert('文章链接已复制');}).catch(function(){window.prompt('复制文章链接：',url);});else window.prompt('复制文章链接：',url);}
-function showHome(){window.location.href=location.pathname+location.search;}
+function guideCard(g,i){
+ return '<a class="card reveal" style="transition-delay:'+(i%6*60)+'ms" href="guide/'+encodeURIComponent(g.id)+'">'
+ +'<div class="cat">'+esc(CAT[g.cat]||'攻略')+(g.paid?' <span class="badge">'+esc(g.price||'付费')+'</span>':'')+(g.hot?' <span class="badge lock">热门</span>':'')+'</div>'
+ +'<h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p>'
+ +'<div class="meta"><span>'+(g.updated?'更新 <span class="num">'+esc(g.updated)+'</span>':'')+'</span><span>阅读全文</span></div></a>';
+}
+function renderGrid(){
+ var list=(window.GUIDES||[]).filter(function(g){
+  if(curCat==='paid'&&!g.paid)return false;
+  if(curCat!=='all'&&curCat!=='paid'&&g.cat!==curCat)return false;
+  if(!query)return true;
+  var hay=(g.title+' '+g.desc+' '+(g.tags||[]).join(' ')+' '+JSON.stringify(g.content||[])).toLowerCase();
+  return hay.indexOf(query.toLowerCase())!==-1;
+ });
+ $('#guideGrid').innerHTML=list.length?list.map(guideCard).join(''):'<p style="color:var(--muted)">没有找到相关攻略，换个关键词试试。</p>';
+ observeReveals();
+}
+function renderGuides(){renderCatNav();renderGrid()}
+
+/* ---- 脚本付费墙 ---- */
+var curScriptCat='all',unlocked=null;
+try{unlocked=JSON.parse(sessionStorage.getItem('doorgo-scripts')||'null')}catch(e){}
+function renderScriptNav(){
+ $('#scriptNav').innerHTML=Object.keys(SCRIPT_CATS).map(function(k){
+  return '<button class="chip'+(k===curScriptCat?' active':'')+'" data-cat="'+k+'">'+SCRIPT_CATS[k]+'</button>'}).join('');
+ document.querySelectorAll('#scriptNav .chip').forEach(function(b){b.addEventListener('click',function(){curScriptCat=b.dataset.cat;renderScripts()})});
+}
+function scriptCard(s,i){
+ var u=unlocked&&unlocked[s.id];
+ var actions=u
+  ?'<div class="script-actions"><a class="btn" target="_top" href="'+esc(u.importUrl)+'" data-copy="'+esc(u.refLine)+'">一键导入圈X</a>'
+   +'<button class="btn ghost" data-copybtn="'+esc(u.refLine)+'">复制引用行</button></div>'
+  :'<div class="script-actions"><button class="btn ghost" data-locked="1">付费解锁导入链接</button></div>';
+ return '<article class="card reveal" style="transition-delay:'+(i%6*60)+'ms">'
+ +'<div class="cat">'+esc(SCRIPT_CATS[s.cat])+' · '+esc(s.type)+(u?'':' <span class="badge lock">付费</span>')+'</div>'
+ +'<h3>'+esc(s.name)+'</h3><p>'+esc(s.desc)+'</p>'
+ +'<div class="meta"><span class="num">'+esc(s.file)+'</span><span>更新 <span class="num">'+esc(s.updated)+'</span></span></div>'
+ +actions+'</article>';
+}
+function renderScripts(){
+ renderScriptNav();
+ var list=SCRIPTS.filter(function(s){return curScriptCat==='all'||s.cat===curScriptCat});
+ $('#scriptGrid').innerHTML=list.map(scriptCard).join('');
+ document.querySelectorAll('[data-locked]').forEach(function(b){b.addEventListener('click',function(){
+  toast('定价确认中：付款后用订单号在下方解锁');document.querySelector('.unlock').scrollIntoView({behavior:'smooth',block:'center'})})});
+ document.querySelectorAll('[data-copybtn]').forEach(function(b){b.addEventListener('click',function(){
+  navigator.clipboard.writeText(b.dataset.copybtn).then(function(){toast('引用行已复制，去圈X粘贴导入')})})});
+ document.querySelectorAll('a[data-copy]').forEach(function(a){a.addEventListener('click',function(){
+  navigator.clipboard.writeText(a.dataset.copy).catch(function(){});toast('正在跳转圈X，引用行已复制兜底')})});
+ observeReveals();
+}
+$('#unlockForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var sid=$('#sessionInput').value.trim();
+ if(!/^cs_(test|live)_/.test(sid)){toast('订单号格式不对，应以 cs_live_ 开头');return}
+ fetch('api/scripts?session_id='+encodeURIComponent(sid)).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(x){
+  if(!x.ok){toast(x.j.error||'核验未通过');return}
+  unlocked=x.j.scripts;sessionStorage.setItem('doorgo-scripts',JSON.stringify(unlocked));
+  renderScripts();toast('解锁成功，导入链接已发放');
+ }).catch(function(){toast('核验服务暂时不可用，稍后再试')});
+});
+
+/* ---- 滚动动效 ---- */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08}):null;
+function observeReveals(){
+ document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+  if(io)io.observe(el);else el.classList.add('in')});
+}
+renderGuides();renderScripts();observeReveals();
+})();
