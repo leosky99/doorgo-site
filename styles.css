@@ -400,3 +400,141 @@ footer .fine{border-top:1px solid rgba(60,60,67,.10);padding-top:18px;color:#989
 }
 .hero-in{position:relative}
 .sim-children{display:flex;flex-direction:column}
+
+/* ================= v3 高级化：减法 + 银行身份 + 实色卡 ================= */
+/* 光晕降噪：一团柔光 */
+body::before{background:
+  radial-gradient(56vw 40vw at 16% -8%,rgba(167,243,208,.34),transparent 62%),
+  linear-gradient(180deg,#fbfbfd 0%,#f5f5f7 52%,#eef1f4 100%)}
+body::after{display:none}
+/* Hero：一句主张 + 一个主 CTA */
+.hero{padding:88px 0 64px}
+.hero h1{max-width:11em}
+.hero-lead{margin-bottom:36px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-btn{min-height:56px;padding:14px 34px;font-size:17px;border-radius:999px}
+.hero-fine{margin-top:22px;color:#98989f;font-size:13.5px}
+.home-sec{padding:56px 0}
+.sec-head.left{text-align:left;margin-bottom:30px}
+.sec-head.left h2{font-size:clamp(28px,4vw,40px)}
+.sec-head.left p{font-size:15.5px}
+/* 银行墙 */
+.bank-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bank-tile{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:var(--r2);
+  background:#fff;border:1px solid rgba(60,60,67,.09);box-shadow:0 4px 18px rgba(31,38,60,.05);
+  transition:transform .4s var(--spring),box-shadow .4s var(--spring)}
+.bank-tile:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(31,38,60,.11)}
+.bank-tile b{font-size:16.5px;letter-spacing:-.01em;margin-top:6px}
+.bank-tile span{color:var(--muted);font-size:13px;line-height:1.5}
+.bank-face{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:1.586;color:#fff;
+  background:linear-gradient(150deg,var(--bank),color-mix(in srgb,var(--bank) 62%,#000));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px rgba(31,38,60,.18);
+  display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px}
+.bank-face::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(125deg,rgba(255,255,255,.34),rgba(255,255,255,0) 44%)}
+.bank-face>*{position:relative}
+.bank-mark{font-weight:700;font-size:17px;letter-spacing:.02em}
+.bank-chip{width:34px;height:25px;border-radius:6px;background:linear-gradient(150deg,#f2d98c,#c99b2e);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.bank-num{font-size:13px;letter-spacing:.16em;color:rgba(255,255,255,.88)}
+/* 攻略卡：实色白卡 + 银行色带 */
+.card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid rgba(60,60,67,.09);box-shadow:0 4px 18px rgba(31,38,60,.05);overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;
+  background:var(--bank,var(--pine2))}
+.card:hover{box-shadow:0 16px 38px rgba(31,38,60,.11)}
+.card-top{display:flex;align-items:center;gap:10px}
+.bank-tag{font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--bank,var(--pine2));
+  padding:3px 10px;border-radius:999px}
+.card .cat{color:#98989f;font-size:12.5px;font-weight:500}
+.metric{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.metric b{font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--bank,var(--pine));line-height:1}
+.metric span{color:var(--muted);font-size:13px}
+.card.lead{grid-column:span 2;padding:36px}
+.card.lead h3{font-size:27px}
+.card.lead .metric b{font-size:44px}
+.guide-rows{grid-column:1/-1;background:#fff;border:1px solid rgba(60,60,67,.09);
+  border-radius:var(--r2);overflow:hidden;box-shadow:0 4px 18px rgba(31,38,60,.05)}
+.guide-row{display:flex;align-items:center;gap:16px;padding:17px 22px;border-bottom:1px solid rgba(60,60,67,.07);
+  transition:background .2s}
+.guide-row:last-child{border-bottom:0}
+.guide-row:hover{background:#f7f9f8}
+.row-bar{flex:none;width:4px;align-self:stretch;border-radius:2px;background:var(--bank,var(--pine2))}
+.row-main{flex:1;min-width:0}
+.row-main b{display:block;font-size:16px;letter-spacing:-.008em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-main i{font-style:normal;color:#98989f;font-size:13px}
+.row-metric{font-weight:700;color:var(--bank,var(--pine));font-size:17px}
+.row-arrow{color:#c7c7cc;font-size:22px}
+.more-row{text-align:center;margin-top:34px}
+.empty{color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0}
+/* 筛选胶囊实色化 */
+.chip{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(60,60,67,.12);box-shadow:none}
+.search{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(60,60,67,.12);box-shadow:none}
+/* 付费包横幅 */
+.paid-banner{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
+  background:#fff;border:1px solid rgba(60,60,67,.09);border-radius:var(--r3);
+  padding:44px;box-shadow:0 10px 34px rgba(31,38,60,.07)}
+.paid-copy h2{font-size:32px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.paid-copy>p{color:var(--muted);font-size:16px}
+.toc-preview{margin:18px 0;padding:4px 20px;background:#f7f9f8;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.toc-preview ul{margin:0 0 16px 20px;color:var(--muted);font-size:14.5px}
+.paid-fine{font-size:13.5px;color:#98989f}
+.paid-fine a{color:var(--pine2);font-weight:600}
+.author-line{margin-top:22px;color:#98989f;font-size:13.5px;text-align:center}
+/* 脚本展示列表 */
+.script-list{background:#fff;border:1px solid rgba(60,60,67,.09);border-radius:var(--r3);
+  overflow:hidden;box-shadow:0 8px 28px rgba(31,38,60,.06)}
+.script-row{display:flex;gap:28px;align-items:center;padding:26px 30px;border-bottom:1px solid rgba(60,60,67,.07)}
+.script-row:last-child{border-bottom:0}
+.script-main{flex:1;min-width:0}
+.script-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.script-head h3{font-size:18.5px;font-weight:700;letter-spacing:-.01em}
+.script-type{font-size:12.5px;font-weight:600;color:var(--pine2);background:rgba(10,122,99,.09);
+  padding:3px 11px;border-radius:999px}
+.script-main p{color:var(--muted);font-size:14.5px;margin:7px 0 9px}
+.script-meta{display:flex;gap:18px;color:#98989f;font-size:13px;flex-wrap:wrap}
+.script-actions{flex:none;display:flex;flex-direction:column;gap:9px}
+.script-actions .btn{min-width:150px}
+.scripts-fine{margin-top:20px;color:#98989f;font-size:13.5px;line-height:1.7}
+/* FAQ 进页脚 */
+footer details{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;
+  border:0;border-top:1px solid rgba(60,60,67,.10);border-radius:0;box-shadow:none;padding:0 4px;margin:0}
+footer .fine{margin-top:22px}
+/* 模拟器：修对齐 + 银行主题色 + 移动端去框 */
+.sim-wrap{max-width:760px;margin:0 auto}
+.sim-check .sim-checkbox{flex:none;width:27px;height:27px;margin:0;border:2px solid #c7c7cc;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.7);
+  transition:background .2s,border-color .2s,transform .14s var(--spring)}
+.sim-check:active .sim-checkbox{transform:scale(.86)}
+.sim-check .sim-checkbox svg{width:14px;height:12px;fill:none;stroke:#fff;stroke-width:2.6;
+  stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;
+  transition:stroke-dashoffset .28s ease .03s}
+.sim-check.sel .sim-checkbox{background:var(--sim-bank,var(--pine2));border-color:var(--sim-bank,var(--pine2));
+  box-shadow:0 3px 9px rgba(31,38,60,.22)}
+.sim-check.sel .sim-checkbox svg{stroke-dashoffset:0}
+.sim-dash.on{border-top-color:var(--sim-bank,var(--gold2))}
+.sim-exit{background:var(--sim-bank,var(--pine2))}
+.sim-radio.sel .sim-dot{border-color:var(--sim-bank,var(--pine2))}
+.sim-radio.sel .sim-dot::after{background:var(--sim-bank,var(--pine2))}
+.sim-btn.primary{background:var(--sim-bank,var(--pine2))}
+.sim-progress span{background:linear-gradient(90deg,var(--sim-bank,var(--pine2)),var(--gold2))}
+.sim-card-face{background:linear-gradient(150deg,var(--sim-bank,var(--pine2)),color-mix(in srgb,var(--sim-bank,var(--pine2)) 58%,#000))}
+.sim-score b{color:var(--sim-bank,var(--pine))}
+@media(max-width:900px){.bank-wall{grid-template-columns:repeat(3,1fr)}.card.lead{grid-column:span 2}}
+@media(max-width:760px){
+  .paid-banner{grid-template-columns:1fr;padding:30px 24px;gap:28px}
+  .script-row{flex-direction:column;align-items:stretch;gap:16px;padding:22px}
+  .script-actions{flex-direction:row}.script-actions .btn{flex:1;min-width:0}
+  /* 手机上不再套手机框 */
+  .sim-phone{padding:0;border:0;border-radius:26px;background:none;box-shadow:none;width:100%}
+  .sim-phone::before{display:none}
+  .sim-screen{border-radius:26px;min-height:0;box-shadow:0 14px 40px rgba(31,38,60,.12),inset 0 0 0 1px rgba(60,60,67,.08)}
+  .sim-statusbar,.sim-island{display:none}
+  .sim-appbar{padding-top:16px}
+}
+@media(max-width:560px){
+  .bank-wall{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card.lead{grid-column:span 1;padding:26px}
+  .hero{padding:56px 0 44px}
+  .row-main b{white-space:normal}
+}

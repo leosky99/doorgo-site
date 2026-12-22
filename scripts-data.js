@@ -1,4 +1,4 @@
-// 脚本板块公开目录（名称/用途/分类/更新时间公开；导入链接付费后由 /api/scripts 服务端发放）
+// 脚本展示目录（免费展示，导入链接由 app.js 按仓库地址生成）
 // 数据源：leosky99/qx-scripts 仓库文件清单，2026-12-22 整理
 var SCRIPTS = [
  {id:"all-capture",name:"签到抓取合集",cat:"capture",type:"重写引用",file:"all-capture.snippet",updated:"2026-12-22",desc:"12 家 App/小程序签到凭证一次抓齐：QQ音乐、一点万象、PingMe、WeTalk、海底捞、联通、扫描全能王、名创优品、网易云、拼多多果园、WPS、高德。"},
@@ -9,9 +9,9 @@ var SCRIPTS = [
  {id:"gh-radar",name:"GitHub 更新雷达",cat:"task",type:"任务库",file:"gh-radar-tasks.json",updated:"2026-12-22",desc:"盯 GitHub 仓库版本更新，新版本发布自动提醒。"},
  {id:"taobao",name:"淘宝功能增强",cat:"enhance",type:"重写引用",file:"taobao.snippet",updated:"2026-12-22",desc:"淘宝界面净化与功能增强，保留闪购入口。由 Loon 插件转换。"},
  {id:"freshippo",name:"盒马功能增强",cat:"enhance",type:"重写引用",file:"freshippo.snippet",updated:"2026-12-22",desc:"盒马界面净化与功能增强。由 Loon 插件转换。"},
- {id:"fliggy",name:"飞猪功能增强",cat:"enhance",type:"重写引用",file:"fliggy.snippet",updated:"2026-12-22",desc:"飞猪界面净化与功能增强。由 Loon 插件转换。"},
- {id:"ctrip",name:"携程去开屏",cat:"enhance",type:"重写引用",file:"ctrip-no-splash.snippet",updated:"2026-12-22",desc:"携程启动去开屏广告，打开即用。由 Loon 插件转换。"},
- {id:"xingyifu",name:"兴业生活功能增强",cat:"enhance",type:"重写引用",file:"xingyifu.snippet",updated:"2026-12-22",desc:"兴业生活界面净化。由 Loon 规则转换。"},
- {id:"xingyimishu",name:"兴业秘书功能增强",cat:"enhance",type:"重写引用",file:"xingyimishu.snippet",updated:"2026-12-22",desc:"兴业秘书界面净化。由 Loon 规则转换。"}
+ {id:"fliggy",name:"飞猪去广告",cat:"adblock",type:"重写引用",file:"fliggy.snippet",updated:"2026-12-22",desc:"移除飞猪开屏、猜你喜欢与推广位，精简酒店/机票/火车票页面。由 Loon 插件转换，作者杏九。"},
+ {id:"ctrip",name:"携程去开屏",cat:"adblock",type:"重写引用",file:"ctrip-no-splash.snippet",updated:"2026-12-22",desc:"携程启动去开屏广告，打开即用。由 Loon 插件转换。"},
+ {id:"xingyifu",name:"星驿付去广告",cat:"adblock",type:"重写引用",file:"xingyifu.snippet",updated:"2026-12-22",desc:"移除星驿付开屏、首页横幅、弹窗与推广。由 Loon 规则转换。"},
+ {id:"xingyimishu",name:"星驿秘书去广告",cat:"adblock",type:"重写引用",file:"xingyimishu.snippet",updated:"2026-12-22",desc:"移除星驿秘书开屏、系统公告及弹窗。由 Loon 规则转换。"}
 ];
-var SCRIPT_CATS = {all:"全部",task:"签到任务",capture:"抓取合集",enhance:"功能增强"};
+var SCRIPT_CATS = {all:"全部",task:"签到任务",capture:"抓取合集",enhance:"功能增强",adblock:"去广告"};

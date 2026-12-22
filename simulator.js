@@ -4,15 +4,15 @@
 (function () {
   "use strict";
   var BANKS = [
-    { id: "hsbc", name: "汇丰香港", tag: "传统大行 · 分行办理", guide: "account-hsbc",
+    { id: "hsbc", color: "#db0011", name: "汇丰香港", tag: "传统大行 · 分行办理", guide: "account-hsbc",
       desc: "One / Premier 两档，网点多，办卡生态完整。", card: "汇丰 Pulse / Red", cardGuide: "card-hsbc-pulse" },
-    { id: "boc", name: "中银香港", tag: "跨境人民币 · 分行办理", guide: "account-boc",
+    { id: "boc", color: "#a6192e", name: "中银香港", tag: "跨境人民币 · 分行办理", guide: "account-boc",
       desc: "内地中银联动，跨境汇款路径顺。", card: "中银系列信用卡", cardGuide: "card-cnid-list" },
-    { id: "za", name: "ZA Bank 众安", tag: "虚拟银行 · 线上开户", guide: "account-za",
+    { id: "za", color: "#6c3ce9", name: "ZA Bank 众安", tag: "虚拟银行 · 线上开户", guide: "account-za",
       desc: "手机完成开户，适合先拿一个港户练手。", card: "ZA Card", cardGuide: "card-cnid-list" },
-    { id: "welab", name: "汇立银行 WeLab", tag: "虚拟银行 · 线上开户", guide: "account-welab",
+    { id: "welab", color: "#ff7a00", name: "汇立银行 WeLab", tag: "虚拟银行 · 线上开户", guide: "account-welab",
       desc: "线上开户，日常消费返现是卖点。", card: "汇立扣账卡", cardGuide: "card-basic" },
-    { id: "ccb", name: "建行亚洲", tag: "内地建行联动", guide: "account-ccb",
+    { id: "ccb", color: "#005baa", name: "建行亚洲", tag: "内地建行联动", guide: "account-ccb",
       desc: "已有内地建行关系时路径更顺，CNID 办卡有实测记录。", card: "建亚信用卡", cardGuide: "card-ccb-nocnid" }
   ];
 
@@ -121,7 +121,7 @@
     }
     var now = new Date();
     var hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0");
-    return '<div class="sim-phone"><div class="sim-screen">' +
+    return '<div class="sim-phone" style="--sim-bank:' + (state.answers.bank ? bank().color : '#0a7a63') + '"><div class="sim-screen">' +
       '<div class="sim-statusbar"><span class="num">' + hh + ":" + mm + "</span>" +
       '<span class="sim-island"></span>' +
       '<span class="sim-sig" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="sim-batt"></b></span></div>' +
@@ -205,13 +205,13 @@
         '<div class="sim-checks">' + s.options.map(function (o) {
           var sel = picked.indexOf(o.v) >= 0;
           var html = '<button type="button" class="sim-check' + (sel ? " sel" : "") + '" data-v="' + esc(o.v) +
-            '" aria-pressed="' + sel + '"><span class="sim-box"><svg viewBox="0 0 12 10"><path d="M1 5.5 4.2 8.5 11 1.5"/></svg></span>' +
+            '" aria-pressed="' + sel + '"><span class="sim-checkbox"><svg viewBox="0 0 12 10"><path d="M1 5.5 4.2 8.5 11 1.5"/></svg></span>' +
             "<span>" + esc(o.t) + "</span></button>";
           if (o.children && sel) {
             html += '<div class="sim-children">' + o.children.map(function (c) {
               var csel = picked.indexOf(c.v) >= 0;
               return '<button type="button" class="sim-check child' + (csel ? " sel" : "") + '" data-v="' + esc(c.v) +
-                '" aria-pressed="' + csel + '"><span class="sim-box"><svg viewBox="0 0 12 10"><path d="M1 5.5 4.2 8.5 11 1.5"/></svg></span>' +
+                '" aria-pressed="' + csel + '"><span class="sim-checkbox"><svg viewBox="0 0 12 10"><path d="M1 5.5 4.2 8.5 11 1.5"/></svg></span>' +
                 "<span>" + esc(c.t) + "</span></button>";
             }).join("") + "</div>";
           }

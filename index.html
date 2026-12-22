@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f5f7">
-<title>DoorGo｜港澳开户、香港信用卡与圈X脚本工具</title>
-<meta name="description" content="DoorGo：港澳开户、香港信用卡攻略（材料清单、步骤、坑点），加上 Quantumult X 签到脚本与抓取合集。先看懂规则，再行动。">
-<meta property="og:title" content="DoorGo｜港澳开户、香港信用卡与圈X脚本工具">
-<meta property="og:description" content="两扇门：开户办卡攻略，签到脚本工具。先看懂规则，再准备材料，再行动。">
+<title>DoorGo｜内地人开港卡，先走对第一步</title>
+<meta name="description" content="DoorGo：内地居民港澳开户与香港信用卡攻略。先用开户模拟器走一遍真实流程，再按银行看材料、门槛与避坑点。">
+<meta property="og:title" content="DoorGo｜内地人开港卡，先走对第一步">
+<meta property="og:description" content="开户模拟、10 家银行攻略、CNID 办卡清单。先看懂规则，再准备材料，再行动。">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DoorGo">
 <meta property="og:url" content="https://getdoorgo.vercel.app/">
 <meta property="og:image" content="https://getdoorgo.vercel.app/assets/og-cover.png">
@@ -17,95 +17,114 @@
 <link rel="canonical" href="https://getdoorgo.vercel.app/">
 <link rel="icon" href="assets/favicon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="styles.css">
-<!-- 统计接入位：注册 Plausible 或 Umami 后，把下面一行取消注释并换成自己的域名/ID
+<!-- 统计接入位：注册 Plausible 或 Umami 后取消注释并换成自己的域名/ID
 <script defer data-domain="getdoorgo.vercel.app" src="https://plausible.io/js/script.js"></script> -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"内地居民可以开香港银行账户吗？","acceptedAnswer":{"@type":"Answer","text":"可以。多数香港银行接受内地居民亲临分行开户，部分虚拟银行支持线上开户。所需材料、门槛与审核口径各行不同，办理前以银行官网当日公示为准。"}},
 {"@type":"Question","name":"没有香港身份证能办香港信用卡吗？","acceptedAnswer":{"@type":"Answer","text":"部分银行接受内地身份证（CNID）申请指定卡种，通常需要该行账户、存款或入息证明。支持 CNID 的卡种清单见本站信用卡攻略。"}},
-{"@type":"Question","name":"DoorGo 的脚本怎么用？","acceptedAnswer":{"@type":"Answer","text":"脚本为 Quantumult X 重写引用与任务库。付费解锁后点一键导入跳转圈X完成添加，抓取类脚本按说明打开对应 App 触发抓取即可。"}},
+{"@type":"Question","name":"DoorGo 的脚本怎么用？","acceptedAnswer":{"@type":"Answer","text":"脚本为 Quantumult X 重写引用与任务库，在脚本页按分类筛选，点一键导入跳转圈X完成添加，抓取类脚本按说明打开对应 App 触发抓取即可。"}},
 {"@type":"Question","name":"攻略包付款后怎么拿到？","acceptedAnswer":{"@type":"Answer","text":"Stripe 付款成功后自动跳转下载页，服务端核验订单后推送 PDF。下载链接有金额校验与时效限制，请及时保存文件。"}}]}
 </script>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#top"><img src="assets/logo.png" alt="DoorGo" width="36" height="36">DoorGo<small>开户 · 办卡 · 脚本</small></a>
+<a class="brand" href="#top"><img src="assets/logo.png" alt="DoorGo" width="36" height="36">DoorGo</a>
 <button class="menu-toggle" id="menuToggle" aria-label="菜单"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <nav class="nav-links" id="navLinks">
-<a href="#guides">攻略库</a><a href="#simulator">开户模拟</a><a href="#scripts">脚本</a><a href="#paid">付费攻略包</a><a href="#about">关于</a>
-<a class="nav-cta" href="#paid">攻略包 US$9.90</a>
+<a href="#guides">攻略库</a><a href="#simulator">开户模拟</a><a href="#scripts">脚本</a><a href="#paid">攻略包</a>
+<a class="nav-cta" href="#simulator">开始模拟</a>
 </nav></div></header>
 <main id="top">
+
+<!-- 首页 -->
+<div data-view="home">
 <div class="hero"><div class="wrap hero-in">
-<h1>两扇门，<em>一扇通向香港账户，</em>一扇通向自动签到。</h1>
-<p class="hero-lead">港澳开户与香港信用卡攻略，写清材料、步骤和坑点；Quantumult X 签到脚本与抓取合集，导入就能跑。先看懂规则，再行动。</p>
-<div class="doors">
-<a class="door" href="#guides"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
-<h2>我要开户办卡</h2><p>38 篇攻略：各行开户门槛、CNID 办卡清单、迎新与返现算法。</p><div class="go">进入攻略库</div></a>
-<a class="door" href="#scripts"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
-<h2>我要签到脚本</h2><p>抓取合集、签到任务库、功能增强，圈X 一键导入，持续维护更新。</p><div class="go">查看脚本目录</div></a>
+<h1>内地人开港卡，<em>先走对第一步。</em></h1>
+<p class="hero-lead">用 2 分钟模拟一遍真实开户流程，知道每一步会被问什么、材料卡在哪，再决定开哪家、办哪张。</p>
+<div class="hero-cta">
+<a class="btn hero-btn" href="#simulator">开始开户模拟</a>
+<a class="btn ghost hero-btn" href="#guides">看全部攻略</a>
 </div>
-<div class="hero-stats">
-<div><b class="num">38</b><span>篇金融攻略</span></div>
-<div><b class="num">12</b><span>个脚本与合集</span></div>
-<div><b class="num">2027</b><span>框架复核中</span></div>
-</div>
+<p class="hero-fine">模拟演示 · 不收集任何资料 · 攻略依据银行官方条款整理，复核于 2026-12-22</p>
 </div></div>
-<section id="guides"><div class="wrap">
-<div class="sec-head"><h2>攻略库</h2><p>头部文章已按 2027 框架复核，政策以银行官方公示为准</p></div>
+
+<section class="home-sec"><div class="wrap">
+<div class="sec-head left"><h2>选一家银行</h2><p>点银行直达该行开户攻略。颜色为各行品牌色识别，不代表官方合作。</p></div>
+<div class="bank-wall" id="bankWall"></div>
+</div></section>
+
+<section class="home-sec"><div class="wrap">
+<div class="sec-head left"><h2>精选攻略</h2><p>先读这几篇，再决定要不要跑一趟香港。</p></div>
+<div class="grid featured" id="featuredGrid"></div>
+<div class="more-row"><a class="btn ghost" href="#guides">查看全部 38 篇攻略</a></div>
+</div></section>
+
+<section class="home-sec" id="paid"><div class="wrap">
+<div class="paid-banner">
+<div class="paid-copy">
+<h2>DoorGo 攻略包</h2>
+<p>38 篇攻略按决策顺序编成一份 PDF 手册：先开哪家、再办哪张、每一步带什么、哪里最容易被拒。离线随时查。</p>
+<details class="toc-preview"><summary>看目录预览</summary>
+<ul>
+<li>开户总览与 2027 规则变化</li>
+<li>10 家银行逐家攻略（汇丰 / 恒生 / 中银 / ZA / 渣打 / 信银 / 建亚 / 汇立 / 平安数字 / 蚂蚁）</li>
+<li>住址证明、材料清单、KYC 问答怎么答</li>
+<li>CNID 可办信用卡大全与返现算法</li>
+<li>跨境转账、账户维护与防骗</li>
+</ul></details>
+<p class="paid-fine">信息整理，不构成金融建议；政策以银行官方公示为准。退款见<a href="terms.html#refund">条款页</a>。</p>
+</div>
+<div class="price-card">
+<div>攻略包 PDF</div>
+<div class="price">US$9.90</div>
+<ul><li>38 篇完整打包</li><li>决策顺序编排</li><li>付款后自动核验下载</li></ul>
+<a class="btn gold" href="https://buy.stripe.com/28EcN75K7exG4bP44TbQY01" target="_blank" rel="noopener noreferrer" style="width:100%;min-height:54px;font-size:17px">用 Stripe 购买</a>
+</div>
+</div>
+<p class="author-line">作者 Leo · 跨境消费与港卡实测整理 · 每篇攻略标注来源与复核日期，办理前请再核对银行官网当日公示。</p>
+</div></section>
+</div>
+
+<!-- 攻略库 -->
+<div data-view="guides" hidden>
+<section><div class="wrap">
+<div class="sec-head left"><h2>攻略库</h2><p>38 篇 · 依据银行官网与官方条款整理 · 复核于 2026-12-22 · 政策以官方当日公示为准</p></div>
 <div class="filters" id="catNav"></div>
 <div class="grid" id="guideGrid"></div>
 </div></section>
-<section id="simulator"><div class="wrap">
+</div>
+
+<!-- 开户模拟 -->
+<div data-view="simulator" hidden>
+<section><div class="wrap">
 <div class="sec-head"><h2>开户模拟器</h2><p>模拟演示 · 不涉及真实开户 · 不收集不上传任何资料</p></div>
-<div class="sim-box" id="simRoot"></div>
+<div class="sim-wrap" id="simRoot"></div>
 </div></section>
-<section id="scripts"><div class="wrap">
-<div class="sec-head"><h2>脚本工具</h2><p>目录公开，导入链接付费解锁 · Quantumult X 专用</p></div>
+</div>
+
+<!-- 脚本展示 -->
+<div data-view="scripts" hidden>
+<section><div class="wrap">
+<div class="sec-head left"><h2>圈X 脚本</h2><p>Quantumult X 重写引用与任务库 · 按分类筛选 · 一键导入或复制引用行</p></div>
 <div class="filters" id="scriptNav"></div>
-<div class="grid" id="scriptGrid"></div>
-<div class="unlock">
-<div><h3>解锁全部脚本导入链接</h3>
-<p>付款后把 Stripe 订单号（session_id）填进来，服务端核验通过即发放全部一键导入链接与引用行。定价确认中，见下方档位。</p></div>
-<form id="unlockForm"><input id="sessionInput" placeholder="cs_live_… 订单号" autocomplete="off">
-<button class="btn gold" type="submit">核验解锁</button></form>
-</div>
-<div class="tiers">
-<div class="tier"><h3>单脚本</h3><div class="price">待定价</div><p>任选 1 个脚本的导入链接，适合只缺一个抓取/任务的用户。</p></div>
-<div class="tier"><h3>全集包</h3><div class="price">待定价</div><p>全部脚本 + 后续新增，持续维护更新。主推档。</p></div>
-<div class="tier"><h3>订阅</h3><div class="price">待定价</div><p>按月/年订阅，含优先答疑与新脚本抢先用。</p></div>
-</div>
+<div class="script-list" id="scriptGrid"></div>
+<p class="scripts-fine">脚本为个人维护工具，与 Quantumult X 及各 App 官方无关。抓取类脚本只在本机抓取你自己账号的签到凭证，导入前请自行审阅，风险自担。脚本会随 App 改版失效，以仓库最新版为准。</p>
 </div></section>
-<section id="paid"><div class="wrap">
-<div class="sec-head"><h2>付费攻略包</h2><p>38 篇攻略打包 PDF，离线随时查</p></div>
-<div class="paid-grid">
-<div>
-<h3>为什么买打包版</h3>
-<p>免费文章一篇篇看，攻略包把开户路径、办卡顺序、材料清单和避坑点按决策顺序编排成一份完整手册：先开哪家、再办哪张、每一步带什么、哪里最容易被拒。付款后服务端核验订单自动推送 PDF，下载链接带金额校验与时效，请及时保存。</p>
-<p style="margin-top:12px">退款与隐私条款见<a href="terms.html" style="color:var(--pine2);font-weight:600">条款页</a>。内容为信息整理，不构成金融建议；政策以银行官方公示为准。</p>
 </div>
-<div class="price-card">
-<div>DoorGo 攻略包 PDF</div>
-<div class="price">US$9.90</div>
-<ul><li>38 篇攻略完整打包</li><li>开户与办卡决策顺序编排</li><li>材料清单与避坑点汇总</li><li>付款后自动核验下载</li></ul>
-<a class="btn gold" href="https://buy.stripe.com/28EcN75K7exG4bP44TbQY01" target="_blank" rel="noopener noreferrer" style="width:100%;min-height:54px;font-size:17px">用 Stripe 购买</a>
-</div>
-</div></div></section>
-<section id="about"><div class="wrap">
-<div class="sec-head"><h2>常见问题</h2></div>
-<details><summary>内地居民可以开香港银行账户吗？</summary><p>可以。多数香港银行接受内地居民亲临分行开户，部分虚拟银行支持线上开户。材料、门槛与审核口径各行不同，办理前以银行官网当日公示为准。</p></details>
-<details><summary>没有香港身份证能办香港信用卡吗？</summary><p>部分银行接受内地身份证（CNID）申请指定卡种，通常需要该行账户、存款或入息证明。清单见攻略库信用卡分类。</p></details>
-<details><summary>脚本怎么用？安全吗？</summary><p>脚本为 Quantumult X 重写引用与任务库，付费解锁后一键导入。抓取类脚本只在本机抓取你自己账号的签到凭证，凭证保存在你自己的设备/配置里。脚本会随 App 改版失效，维护更新包含在全集包内。</p></details>
-<details><summary>付款后怎么拿到攻略包 / 脚本链接？</summary><p>攻略包付款成功自动跳转下载；脚本把 Stripe 订单号填入上方解锁框，服务端核验后发放。遇到问题看条款页的联系方式。</p></details>
-</div></section>
+
 </main>
 <footer><div class="wrap">
 <div class="cols">
 <div><h3>DoorGo</h3><p>港澳开户、香港信用卡攻略与圈X脚本工具。信息整理，不构成金融建议；政策与活动以银行/App 官方公示为准。</p></div>
-<div><h3>导航</h3><a href="#guides">攻略库</a><a href="#scripts">脚本工具</a><a href="#paid">付费攻略包</a><a href="terms.html">退款与隐私条款</a></div>
+<div><h3>导航</h3><a href="#guides">攻略库</a><a href="#simulator">开户模拟</a><a href="#scripts">脚本</a><a href="#paid">攻略包</a></div>
 <div><h3>说明</h3><a href="terms.html#refund">退款政策</a><a href="terms.html#privacy">隐私说明</a><a href="terms.html#contact">联系</a></div>
 </div>
-<div class="fine">© 2026 DoorGo · 内容更新至 2026-12-22 · 脚本为个人维护工具，与 Quantumult X 及各 App 官方无关</div>
+<details class="faq-item"><summary>内地居民可以开香港银行账户吗？</summary><p>可以。多数香港银行接受内地居民亲临分行开户，部分虚拟银行支持线上开户。材料、门槛与审核口径各行不同，办理前以银行官网当日公示为准。</p></details>
+<details class="faq-item"><summary>没有香港身份证能办香港信用卡吗？</summary><p>部分银行接受内地身份证（CNID）申请指定卡种，通常需要该行账户、存款或入息证明。清单见攻略库信用卡分类。</p></details>
+<details class="faq-item"><summary>脚本怎么用？安全吗？</summary><p>脚本为 Quantumult X 重写引用与任务库，在脚本页一键导入。抓取类脚本只在本机抓取你自己账号的签到凭证，凭证保存在你自己的设备配置里。导入前请自行审阅，风险自担。</p></details>
+<details class="faq-item"><summary>付款后怎么拿到攻略包？</summary><p>攻略包付款成功自动跳转下载，服务端核验订单后推送 PDF。遇到问题看条款页的联系方式。</p></details>
+<div class="fine">© 2026 DoorGo · 内容复核至 2026-12-22 · 脚本为个人维护工具，与 Quantumult X 及各 App 官方无关</div>
 </div></footer>
 <div class="toast" id="toast"></div>
 <script src="guides-data.js" defer></script>
