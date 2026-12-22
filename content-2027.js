@@ -16,7 +16,7 @@
       g.title = g.title.replace(/2026/g, '2027');
       g.desc = g.desc.replace(/2026/g, '2027');
       g.updated = '2026-12-22';
-      g.content.unshift({type:'info', text:'本文已按 2027 年框架复核（2026-12-22）。银行开户政策、迎新与返现活动随时调整，办理前请以银行官网/App 当日公示为准。'});
+      g.content.unshift({type:'info', text:'本文更新于2026年12月。银行开户政策、迎新与返现活动随时调整，办理前请以银行官网/App 当日公示为准。'});
     }
   });
   var DEEP = {};

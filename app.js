@@ -63,7 +63,7 @@ function guideCard(g,i,tier){
   +(b?esc(b.mark):'DoorGo')+'</span><span class="cat">'+esc(CAT[g.cat]||'攻略')
   +(g.paid?' · '+esc(g.price||'付费'):'')+'</span></div>';
  var metric=m?'<div class="metric"><b class="num">'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div>':'';
- var meta='<div class="meta"><span>来源：银行官方条款</span><span>复核 <span class="num">2026-12-22</span></span></div>';
+ var meta='<div class="meta"><span>来源：银行官方条款</span><span>更新于 <span class="num">2026-12-22</span></span></div>';
  if(tier==='lead'){
   return '<a class="card lead reveal" style="--bank:'+color+'" href="guide/'+encodeURIComponent(g.id)+'">'
    +head+'<h3>'+esc(g.title)+'</h3><p>'+esc(g.desc)+'</p>'+metric+meta+'</a>';
@@ -71,7 +71,7 @@ function guideCard(g,i,tier){
  if(tier==='row'){
   return '<a class="guide-row reveal" style="--bank:'+color+'" href="guide/'+encodeURIComponent(g.id)+'">'
    +'<span class="row-bar"></span><span class="row-main"><b>'+esc(g.title)+'</b>'
-   +'<i>'+esc(CAT[g.cat]||'攻略')+(b?' · '+esc(b.name):'')+' · 复核 2026-12-22</i></span>'
+   +'<i>'+esc(CAT[g.cat]||'攻略')+(b?' · '+esc(b.name):'')+' · 更新于2026年12月</i></span>'
    +(m?'<span class="row-metric num">'+esc(m[0])+'</span>':'')+'<span class="row-arrow">›</span></a>';
  }
  return '<a class="card reveal" style="--bank:'+color+';transition-delay:'+(i%6*50)+'ms" href="guide/'+encodeURIComponent(g.id)+'">'
