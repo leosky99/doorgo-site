@@ -1,6 +1,7 @@
 // DoorGo 渲染：视图路由 / 银行墙 / 精选与攻略库 / 脚本展示
 (function(){
 "use strict";
+document.documentElement.classList.add('js');
 var $=function(s){return document.querySelector(s)};
 function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}

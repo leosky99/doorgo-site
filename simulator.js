@@ -282,7 +282,7 @@
       var timer = setInterval(function () {
         if (!document.body.contains(bar)) { clearInterval(timer); return; }
         var p = Math.min(1, (Date.now() - t0) / dur);
-        bar.style.width = Math.round(p * 100) + "%";
+        bar.style.transform = "scaleX(" + p + ")";
         txt.textContent = msgs[Math.min(msgs.length - 1, Math.floor(p * msgs.length))];
         if (p >= 1) { clearInterval(timer); state.dir = 1; state.step++; render(); }
       }, 60);
